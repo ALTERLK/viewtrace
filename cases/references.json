@@ -1,0 +1,882 @@
+[
+ {
+  "anchor": "Basketball_Hoop_5",
+  "category": "Basketball_Hoop",
+  "pos": [
+   70.2027,
+   -105.7875,
+   -1.856
+  ],
+  "yaw": 179.1414,
+  "pitch": 10.0688
+ },
+ {
+  "anchor": "Basketball_Hoop_12",
+  "category": "Basketball_Hoop",
+  "pos": [
+   147.156,
+   52.9562,
+   -2.6492
+  ],
+  "yaw": 66.7161,
+  "pitch": 9.8251
+ },
+ {
+  "anchor": "Basketball_Hoop_204",
+  "category": "Basketball_Hoop",
+  "pos": [
+   -87.9354,
+   -8.8876,
+   -0.25
+  ],
+  "yaw": -113.7477,
+  "pitch": 11.5489
+ },
+ {
+  "anchor": "Basketball_Hoop_9",
+  "category": "Basketball_Hoop",
+  "pos": [
+   123.4111,
+   20.9035,
+   -2.7596
+  ],
+  "yaw": -164.9546,
+  "pitch": 8.4109
+ },
+ {
+  "anchor": "Basketball_Hoop_01_424",
+  "category": "Basketball_Hoop",
+  "pos": [
+   -23.2025,
+   39.6482,
+   -2.75
+  ],
+  "yaw": 121.871,
+  "pitch": 10.437
+ },
+ {
+  "anchor": "Basketball_Hoop_178",
+  "category": "Basketball_Hoop",
+  "pos": [
+   8.419,
+   -143.8602,
+   -1.8938
+  ],
+  "yaw": -17.5963,
+  "pitch": 10.666
+ },
+ {
+  "anchor": "Stop_Sign_7",
+  "category": "Stop_Sign",
+  "pos": [
+   85.5017,
+   -15.6444,
+   -1.4345
+  ],
+  "yaw": 90.0803,
+  "pitch": 2.0574
+ },
+ {
+  "anchor": "Stop_Sign_111",
+  "category": "Stop_Sign",
+  "pos": [
+   75.2718,
+   -15.6444,
+   -1.4345
+  ],
+  "yaw": 90.0803,
+  "pitch": 2.0574
+ },
+ {
+  "anchor": "Stop_Sign_02_8",
+  "category": "Stop_Sign",
+  "pos": [
+   -11.2097,
+   -6.0095,
+   -1.5829
+  ],
+  "yaw": -5.0,
+  "pitch": 0.9351
+ },
+ {
+  "anchor": "Stop_Sign_108",
+  "category": "Stop_Sign",
+  "pos": [
+   116.7718,
+   5.0114,
+   -1.5073
+  ],
+  "yaw": -0.0001,
+  "pitch": 0.9351
+ },
+ {
+  "anchor": "Stop_Sign_01_16",
+  "category": "Stop_Sign",
+  "pos": [
+   -112.1555,
+   3.2021,
+   -1.4345
+  ],
+  "yaw": 175.0806,
+  "pitch": 2.0574
+ },
+ {
+  "anchor": "Stop_Sign_22",
+  "category": "Stop_Sign",
+  "pos": [
+   4.4421,
+   12.5736,
+   -1.1137
+  ],
+  "yaw": -80.0,
+  "pitch": 0.9351
+ },
+ {
+  "anchor": "Stop_Sign_11",
+  "category": "Stop_Sign",
+  "pos": [
+   -115.9898,
+   -6.5278,
+   -1.4048
+  ],
+  "yaw": -175.0001,
+  "pitch": 0.9351
+ },
+ {
+  "anchor": "Stop_Sign_19",
+  "category": "Stop_Sign",
+  "pos": [
+   -3.4309,
+   -15.3521,
+   -1.4345
+  ],
+  "yaw": 100.0804,
+  "pitch": 2.0574
+ },
+ {
+  "anchor": "Street_Sign_12",
+  "category": "Street_Sign",
+  "pos": [
+   -2.7316,
+   -1.1807,
+   -1.4
+  ],
+  "yaw": -118.3358,
+  "pitch": 3.5436
+ },
+ {
+  "anchor": "Street_Sign_02_26",
+  "category": "Street_Sign",
+  "pos": [
+   -121.389,
+   -12.8316,
+   -1.4
+  ],
+  "yaw": 92.0688,
+  "pitch": 2.7749
+ },
+ {
+  "anchor": "Street_Sign_119",
+  "category": "Street_Sign",
+  "pos": [
+   32.6229,
+   -6.1973,
+   -1.5045
+  ],
+  "yaw": 5.6665,
+  "pitch": -4.3285
+ },
+ {
+  "anchor": "Street_Sign_116",
+  "category": "Street_Sign",
+  "pos": [
+   81.6647,
+   -2.2672,
+   -1.5046
+  ],
+  "yaw": -47.9946,
+  "pitch": 3.1189
+ },
+ {
+  "anchor": "Street_Sign_122",
+  "category": "Street_Sign",
+  "pos": [
+   127.0025,
+   -126.5782,
+   -1.5051
+  ],
+  "yaw": 145.3401,
+  "pitch": 3.0309
+ },
+ {
+  "anchor": "Street_Sign_29",
+  "category": "Street_Sign",
+  "pos": [
+   117.5503,
+   9.543,
+   -1.4
+  ],
+  "yaw": -43.1679,
+  "pitch": 3.4622
+ },
+ {
+  "anchor": "Street_Sign_22",
+  "category": "Street_Sign",
+  "pos": [
+   -129.6446,
+   56.7453,
+   -1.4
+  ],
+  "yaw": -9.9664,
+  "pitch": 1.6398
+ },
+ {
+  "anchor": "Street_Sign_01_4",
+  "category": "Street_Sign",
+  "pos": [
+   2.229,
+   -128.5809,
+   -1.4
+  ],
+  "yaw": 53.3484,
+  "pitch": 1.2441
+ },
+ {
+  "anchor": "Street_Sign_7",
+  "category": "Street_Sign",
+  "pos": [
+   0.5234,
+   5.3794,
+   -1.4
+  ],
+  "yaw": -9.2572,
+  "pitch": 3.0414
+ },
+ {
+  "anchor": "Street_Sign_19",
+  "category": "Street_Sign",
+  "pos": [
+   74.9955,
+   -1.3763,
+   -1.4
+  ],
+  "yaw": -119.2944,
+  "pitch": 3.1936
+ },
+ {
+  "anchor": "bin_02_7",
+  "category": "bin",
+  "pos": [
+   118.1156,
+   137.5894,
+   -1.3
+  ],
+  "yaw": -161.0817,
+  "pitch": -12.2802
+ },
+ {
+  "anchor": "bin_38",
+  "category": "bin",
+  "pos": [
+   187.4861,
+   91.9668,
+   -1.3
+  ],
+  "yaw": 17.4818,
+  "pitch": -9.797
+ },
+ {
+  "anchor": "bin_25",
+  "category": "bin",
+  "pos": [
+   224.8861,
+   171.5266,
+   -1.3
+  ],
+  "yaw": 161.6325,
+  "pitch": -10.6623
+ },
+ {
+  "anchor": "bin_01_5",
+  "category": "bin",
+  "pos": [
+   109.056,
+   134.0179,
+   -1.3
+  ],
+  "yaw": 17.8205,
+  "pitch": -7.354
+ },
+ {
+  "anchor": "bin_28",
+  "category": "bin",
+  "pos": [
+   224.221,
+   170.2839,
+   -1.3
+  ],
+  "yaw": 151.3819,
+  "pitch": -10.0863
+ },
+ {
+  "anchor": "bin_35",
+  "category": "bin",
+  "pos": [
+   199.3511,
+   91.1786,
+   -1.3
+  ],
+  "yaw": 149.5828,
+  "pitch": -12.1346
+ },
+ {
+  "anchor": "bin_13",
+  "category": "bin",
+  "pos": [
+   93.8295,
+   174.6801,
+   -1.3
+  ],
+  "yaw": -14.468,
+  "pitch": -11.7819
+ },
+ {
+  "anchor": "bin_22",
+  "category": "bin",
+  "pos": [
+   126.523,
+   229.2331,
+   -1.3
+  ],
+  "yaw": -8.7142,
+  "pitch": -10.2559
+ },
+ {
+  "anchor": "Bench_18",
+  "category": "Bench",
+  "pos": [
+   139.1639,
+   224.0316,
+   -1.2
+  ],
+  "yaw": 143.0467,
+  "pitch": -5.9518
+ },
+ {
+  "anchor": "Bench_183",
+  "category": "Bench",
+  "pos": [
+   157.3398,
+   179.441,
+   -1.2
+  ],
+  "yaw": -152.4538,
+  "pitch": -7.8325
+ },
+ {
+  "anchor": "Bench_66",
+  "category": "Bench",
+  "pos": [
+   -45.3143,
+   82.8473,
+   -2.7
+  ],
+  "yaw": -66.9018,
+  "pitch": -6.4054
+ },
+ {
+  "anchor": "Bench_228",
+  "category": "Bench",
+  "pos": [
+   14.5346,
+   -86.7211,
+   -2.2073
+  ],
+  "yaw": 61.861,
+  "pitch": -7.5498
+ },
+ {
+  "anchor": "Bench_15",
+  "category": "Bench",
+  "pos": [
+   151.3809,
+   64.4391,
+   -2.1878
+  ],
+  "yaw": 93.052,
+  "pitch": -6.6219
+ },
+ {
+  "anchor": "Bench_3",
+  "category": "Bench",
+  "pos": [
+   -40.1732,
+   21.8689,
+   -2.7
+  ],
+  "yaw": 84.877,
+  "pitch": -6.3777
+ },
+ {
+  "anchor": "Bench_13",
+  "category": "Bench",
+  "pos": [
+   114.331,
+   150.3268,
+   -1.2
+  ],
+  "yaw": 106.0673,
+  "pitch": -5.9876
+ },
+ {
+  "anchor": "Bench_4",
+  "category": "Bench",
+  "pos": [
+   -18.5917,
+   -87.9816,
+   -1.2
+  ],
+  "yaw": 121.3189,
+  "pitch": -4.8668
+ },
+ {
+  "anchor": "Bench_69",
+  "category": "Bench",
+  "pos": [
+   -44.0288,
+   84.8595,
+   -2.7
+  ],
+  "yaw": -25.5599,
+  "pitch": -6.7635
+ },
+ {
+  "anchor": "Bench_63",
+  "category": "Bench",
+  "pos": [
+   -64.8545,
+   47.8539,
+   -2.7
+  ],
+  "yaw": 71.606,
+  "pitch": -5.9067
+ },
+ {
+  "anchor": "Bench_192",
+  "category": "Bench",
+  "pos": [
+   108.3577,
+   138.6619,
+   -1.2
+  ],
+  "yaw": -17.7823,
+  "pitch": -5.956
+ },
+ {
+  "anchor": "Bench_197",
+  "category": "Bench",
+  "pos": [
+   -87.1802,
+   -28.7484,
+   -0.2
+  ],
+  "yaw": 61.7608,
+  "pitch": -8.1006
+ },
+ {
+  "anchor": "Bench_11",
+  "category": "Bench",
+  "pos": [
+   92.9573,
+   178.3482,
+   -1.2
+  ],
+  "yaw": -33.7119,
+  "pitch": -5.3384
+ },
+ {
+  "anchor": "Bench_01_53",
+  "category": "Bench",
+  "pos": [
+   -73.4523,
+   9.4079,
+   -5.2
+  ],
+  "yaw": 114.9788,
+  "pitch": -5.72
+ },
+ {
+  "anchor": "Bench_184",
+  "category": "Bench",
+  "pos": [
+   -72.2065,
+   -44.335,
+   -1.2
+  ],
+  "yaw": 32.7069,
+  "pitch": -5.55
+ },
+ {
+  "anchor": "Bench_23",
+  "category": "Bench",
+  "pos": [
+   -51.192,
+   -20.3041,
+   -1.2
+  ],
+  "yaw": -159.9534,
+  "pitch": -5.72
+ },
+ {
+  "anchor": "Garden_Chair_25",
+  "category": "Garden_Chair",
+  "pos": [
+   -19.5587,
+   106.4744,
+   -2.7411
+  ],
+  "yaw": -144.9624,
+  "pitch": -9.7513
+ },
+ {
+  "anchor": "Garden_Chair_28",
+  "category": "Garden_Chair",
+  "pos": [
+   37.7729,
+   27.9006,
+   -1.2411
+  ],
+  "yaw": 151.0141,
+  "pitch": -11.9332
+ },
+ {
+  "anchor": "Garden_Chair_30",
+  "category": "Garden_Chair",
+  "pos": [
+   31.4337,
+   27.2445,
+   -1.2411
+  ],
+  "yaw": 73.0892,
+  "pitch": -11.6441
+ },
+ {
+  "anchor": "Garden_Chair_36",
+  "category": "Garden_Chair",
+  "pos": [
+   -29.4762,
+   -18.3993,
+   -1.2411
+  ],
+  "yaw": -143.0441,
+  "pitch": -9.2243
+ },
+ {
+  "anchor": "Garden_Chair_37",
+  "category": "Garden_Chair",
+  "pos": [
+   -37.1859,
+   -14.8735,
+   -1.2411
+  ],
+  "yaw": -36.0734,
+  "pitch": -9.0148
+ },
+ {
+  "anchor": "Garden_Chair_6",
+  "category": "Garden_Chair",
+  "pos": [
+   -49.5384,
+   46.8502,
+   -2.743
+  ],
+  "yaw": -168.1954,
+  "pitch": -11.4944
+ },
+ {
+  "anchor": "Garden_Chair_20",
+  "category": "Garden_Chair",
+  "pos": [
+   -49.0646,
+   107.0679,
+   -2.7411
+  ],
+  "yaw": 34.3689,
+  "pitch": -9.9465
+ },
+ {
+  "anchor": "Garden_Chair_9",
+  "category": "Garden_Chair",
+  "pos": [
+   -52.6926,
+   50.5214,
+   -2.743
+  ],
+  "yaw": -137.0334,
+  "pitch": -10.7402
+ },
+ {
+  "anchor": "Garden_Chair_34",
+  "category": "Garden_Chair",
+  "pos": [
+   36.1913,
+   60.0674,
+   -2.2411
+  ],
+  "yaw": 90.7643,
+  "pitch": -11.4448
+ },
+ {
+  "anchor": "Garden_Chair_210",
+  "category": "Garden_Chair",
+  "pos": [
+   -90.7069,
+   -25.4699,
+   -0.2411
+  ],
+  "yaw": 83.5922,
+  "pitch": -11.1658
+ },
+ {
+  "anchor": "Garden_Chair_17",
+  "category": "Garden_Chair",
+  "pos": [
+   -45.3278,
+   114.9605,
+   -2.7411
+  ],
+  "yaw": -57.4952,
+  "pitch": -10.5798
+ },
+ {
+  "anchor": "Garden_Chair_31",
+  "category": "Garden_Chair",
+  "pos": [
+   40.7358,
+   67.7166,
+   -2.2411
+  ],
+  "yaw": -127.354,
+  "pitch": -10.0506
+ },
+ {
+  "anchor": "Garden_Chair_13",
+  "category": "Garden_Chair",
+  "pos": [
+   -40.4491,
+   90.63,
+   -2.7411
+  ],
+  "yaw": -64.4101,
+  "pitch": -7.2339
+ },
+ {
+  "anchor": "Garden_Chair_171",
+  "category": "Garden_Chair",
+  "pos": [
+   -13.6435,
+   -55.2209,
+   -1.2576
+  ],
+  "yaw": 154.6476,
+  "pitch": -10.6693
+ },
+ {
+  "anchor": "Garden_Chair_181",
+  "category": "Garden_Chair",
+  "pos": [
+   -64.9432,
+   -38.9278,
+   -1.25
+  ],
+  "yaw": -98.6107,
+  "pitch": -13.0355
+ },
+ {
+  "anchor": "Garden_Chair_21",
+  "category": "Garden_Chair",
+  "pos": [
+   -19.4104,
+   100.0446,
+   -2.7411
+  ],
+  "yaw": 153.2898,
+  "pitch": -9.8995
+ },
+ {
+  "anchor": "Car_100",
+  "category": "Car",
+  "pos": [
+   33.6539,
+   131.3478,
+   -1.4248
+  ],
+  "yaw": 0.2009,
+  "pitch": -5.7635
+ },
+ {
+  "anchor": "Car_54",
+  "category": "Car",
+  "pos": [
+   11.7362,
+   -96.8949,
+   -1.4
+  ],
+  "yaw": -10.6512,
+  "pitch": -4.7638
+ },
+ {
+  "anchor": "Car_39",
+  "category": "Car",
+  "pos": [
+   90.6912,
+   -97.3987,
+   -1.4338
+  ],
+  "yaw": -129.9376,
+  "pitch": -2.7341
+ },
+ {
+  "anchor": "Car_66",
+  "category": "Car",
+  "pos": [
+   -130.5001,
+   -112.1788,
+   -1.4018
+  ],
+  "yaw": 99.4969,
+  "pitch": -5.4977
+ },
+ {
+  "anchor": "Car_52",
+  "category": "Car",
+  "pos": [
+   -147.0803,
+   85.8792,
+   -1.401
+  ],
+  "yaw": -45.9075,
+  "pitch": -4.7836
+ },
+ {
+  "anchor": "Car_25",
+  "category": "Car",
+  "pos": [
+   -22.9514,
+   20.4156,
+   -2.3295
+  ],
+  "yaw": -37.3972,
+  "pitch": -3.5847
+ },
+ {
+  "anchor": "Car_38",
+  "category": "Car",
+  "pos": [
+   82.1699,
+   -64.6729,
+   -1.4017
+  ],
+  "yaw": 137.0225,
+  "pitch": -5.7126
+ },
+ {
+  "anchor": "Car_87",
+  "category": "Car",
+  "pos": [
+   118.8167,
+   -106.902,
+   -1.4017
+  ],
+  "yaw": 45.7627,
+  "pitch": -4.6881
+ },
+ {
+  "anchor": "Car_29",
+  "category": "Car",
+  "pos": [
+   155.2159,
+   -45.8129,
+   -1.401
+  ],
+  "yaw": -168.1176,
+  "pitch": -5.5308
+ },
+ {
+  "anchor": "Car_55",
+  "category": "Car",
+  "pos": [
+   -92.9826,
+   128.1667,
+   -1.4339
+  ],
+  "yaw": -146.8228,
+  "pitch": -5.167
+ },
+ {
+  "anchor": "Car_135",
+  "category": "Car",
+  "pos": [
+   -63.1757,
+   -103.9057,
+   -1.401
+  ],
+  "yaw": -87.0461,
+  "pitch": -4.1152
+ },
+ {
+  "anchor": "Car_30",
+  "category": "Car",
+  "pos": [
+   10.4491,
+   -120.0316,
+   -1.434
+  ],
+  "yaw": 122.5778,
+  "pitch": -2.8603
+ },
+ {
+  "anchor": "Car_117",
+  "category": "Car",
+  "pos": [
+   -113.8431,
+   -118.2284,
+   -1.4248
+  ],
+  "yaw": -41.0442,
+  "pitch": -4.871
+ },
+ {
+  "anchor": "Car_139",
+  "category": "Car",
+  "pos": [
+   -11.4006,
+   -90.8144,
+   -1.4064
+  ],
+  "yaw": -101.0143,
+  "pitch": -3.8465
+ },
+ {
+  "anchor": "Car_7",
+  "category": "Car",
+  "pos": [
+   9.5209,
+   85.2614,
+   -1.4351
+  ],
+  "yaw": -120.1543,
+  "pitch": -5.0807
+ },
+ {
+  "anchor": "Car_10",
+  "category": "Car",
+  "pos": [
+   -25.2107,
+   11.7288,
+   -2.5001
+  ],
+  "yaw": 29.5117,
+  "pitch": -3.3307
+ }
+]

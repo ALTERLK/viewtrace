@@ -1,0 +1,33 @@
+{
+  "SettingsVersion": 1.2,
+  "SimMode": "ComputerVision",
+  "ViewMode": "NoDisplay",
+  "LocalHostIp": "127.0.0.1",
+  "ApiServerPort": 41529,
+  "ShowUI": false,
+  "RecordUIVisible": false,
+  "LogMessagesVisible": false,
+  "SegmentationSettings": {
+    "InitMethod": "None",
+    "MeshNamingMethod": "OwnerName"
+  },
+  "CameraDefaults": {
+    "CaptureSettings": [
+      {
+        "ImageType": 0,
+        "Width": 768,
+        "Height": 448,
+        "FOV_Degrees": 82,
+        "MotionBlurAmount": 0,
+        "AutoExposureSpeed": 100
+      },
+      {
+        "ImageType": 5,
+        "Width": 768,
+        "Height": 448,
+        "FOV_Degrees": 82,
+        "MotionBlurAmount": 0
+      }
+    ]
+  }
+}

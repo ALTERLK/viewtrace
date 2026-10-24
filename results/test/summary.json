@@ -1,0 +1,366 @@
+{
+  "comparison": {
+    "both": 202,
+    "neither": 22,
+    "ray_only": 30,
+    "step_only": 2,
+    "anchors": 64,
+    "delta_pp": 10.94,
+    "cluster_bootstrap_95_pp": [
+      6.6,
+      15.6
+    ],
+    "median_paired_time_diff_ms": -179.9
+  },
+  "step": {
+    "n": 256,
+    "passed": 204,
+    "rate": 79.69,
+    "shutters": 221,
+    "rejected_shutters": 17,
+    "calls": 823,
+    "median_ms": 2229.3,
+    "p95_ms": 3706.2,
+    "model_median_ms": 519.8,
+    "model_p95_ms": 870.1,
+    "outcomes": {
+      "pass": 204,
+      "budget": 16,
+      "give_up": 19,
+      "off_centre": 12,
+      "too_small": 5
+    },
+    "category": {
+      "Basketball_Hoop": {
+        "n": 20,
+        "passed": 17,
+        "rate": 85.0,
+        "shutters": 18,
+        "rejected_shutters": 1,
+        "calls": 68,
+        "median_ms": 2304.8,
+        "p95_ms": 2954.9,
+        "model_median_ms": 521.0,
+        "model_p95_ms": 618.5,
+        "outcomes": {
+          "pass": 17,
+          "give_up": 2,
+          "off_centre": 1
+        }
+      },
+      "Bench": {
+        "n": 52,
+        "passed": 39,
+        "rate": 75.0,
+        "shutters": 39,
+        "rejected_shutters": 0,
+        "calls": 177,
+        "median_ms": 2256.4,
+        "p95_ms": 3413.3,
+        "model_median_ms": 507.7,
+        "model_p95_ms": 815.0,
+        "outcomes": {
+          "pass": 39,
+          "give_up": 9,
+          "budget": 4
+        }
+      },
+      "Car": {
+        "n": 52,
+        "passed": 45,
+        "rate": 86.54,
+        "shutters": 50,
+        "rejected_shutters": 5,
+        "calls": 158,
+        "median_ms": 2253.1,
+        "p95_ms": 3439.5,
+        "model_median_ms": 529.7,
+        "model_p95_ms": 862.2,
+        "outcomes": {
+          "pass": 45,
+          "off_centre": 4,
+          "budget": 2,
+          "too_small": 1
+        }
+      },
+      "Garden_Chair": {
+        "n": 52,
+        "passed": 43,
+        "rate": 82.69,
+        "shutters": 43,
+        "rejected_shutters": 0,
+        "calls": 165,
+        "median_ms": 2262.3,
+        "p95_ms": 3664.5,
+        "model_median_ms": 538.6,
+        "model_p95_ms": 945.8,
+        "outcomes": {
+          "budget": 9,
+          "pass": 43
+        }
+      },
+      "Stop_Sign": {
+        "n": 24,
+        "passed": 20,
+        "rate": 83.33,
+        "shutters": 24,
+        "rejected_shutters": 4,
+        "calls": 76,
+        "median_ms": 2179.6,
+        "p95_ms": 3431.7,
+        "model_median_ms": 524.1,
+        "model_p95_ms": 996.0,
+        "outcomes": {
+          "pass": 20,
+          "too_small": 3,
+          "off_centre": 1
+        }
+      },
+      "Street_Sign": {
+        "n": 32,
+        "passed": 19,
+        "rate": 59.38,
+        "shutters": 24,
+        "rejected_shutters": 5,
+        "calls": 102,
+        "median_ms": 2018.0,
+        "p95_ms": 5575.2,
+        "model_median_ms": 510.9,
+        "model_p95_ms": 967.1,
+        "outcomes": {
+          "give_up": 8,
+          "pass": 19,
+          "off_centre": 5
+        }
+      },
+      "bin": {
+        "n": 24,
+        "passed": 21,
+        "rate": 87.5,
+        "shutters": 23,
+        "rejected_shutters": 2,
+        "calls": 77,
+        "median_ms": 2148.9,
+        "p95_ms": 2700.1,
+        "model_median_ms": 508.9,
+        "model_p95_ms": 629.6,
+        "outcomes": {
+          "pass": 21,
+          "off_centre": 1,
+          "budget": 1,
+          "too_small": 1
+        }
+      }
+    },
+    "regime": {
+      "near": {
+        "n": 128,
+        "passed": 109,
+        "rate": 85.16,
+        "shutters": 114,
+        "rejected_shutters": 5,
+        "calls": 406,
+        "median_ms": 2285.2,
+        "p95_ms": 3869.4,
+        "model_median_ms": 533.1,
+        "model_p95_ms": 962.8,
+        "outcomes": {
+          "budget": 5,
+          "give_up": 9,
+          "pass": 109,
+          "off_centre": 5
+        }
+      },
+      "wide": {
+        "n": 128,
+        "passed": 95,
+        "rate": 74.22,
+        "shutters": 107,
+        "rejected_shutters": 12,
+        "calls": 417,
+        "median_ms": 2168.7,
+        "p95_ms": 3322.1,
+        "model_median_ms": 502.8,
+        "model_p95_ms": 819.4,
+        "outcomes": {
+          "pass": 95,
+          "give_up": 10,
+          "off_centre": 7,
+          "budget": 11,
+          "too_small": 5
+        }
+      }
+    }
+  },
+  "ray": {
+    "n": 256,
+    "passed": 232,
+    "rate": 90.62,
+    "shutters": 238,
+    "rejected_shutters": 6,
+    "calls": 668,
+    "median_ms": 1582.6,
+    "p95_ms": 3395.2,
+    "model_median_ms": 516.6,
+    "model_p95_ms": 904.6,
+    "outcomes": {
+      "pass": 232,
+      "give_up": 17,
+      "off_centre": 2,
+      "budget": 1,
+      "too_small": 4
+    },
+    "category": {
+      "Basketball_Hoop": {
+        "n": 20,
+        "passed": 16,
+        "rate": 80.0,
+        "shutters": 17,
+        "rejected_shutters": 1,
+        "calls": 56,
+        "median_ms": 1643.6,
+        "p95_ms": 2470.2,
+        "model_median_ms": 495.4,
+        "model_p95_ms": 622.5,
+        "outcomes": {
+          "pass": 16,
+          "give_up": 3,
+          "off_centre": 1
+        }
+      },
+      "Bench": {
+        "n": 52,
+        "passed": 45,
+        "rate": 86.54,
+        "shutters": 45,
+        "rejected_shutters": 0,
+        "calls": 142,
+        "median_ms": 1640.6,
+        "p95_ms": 3512.1,
+        "model_median_ms": 490.5,
+        "model_p95_ms": 926.3,
+        "outcomes": {
+          "pass": 45,
+          "give_up": 7
+        }
+      },
+      "Car": {
+        "n": 52,
+        "passed": 50,
+        "rate": 96.15,
+        "shutters": 51,
+        "rejected_shutters": 1,
+        "calls": 125,
+        "median_ms": 1557.2,
+        "p95_ms": 3218.7,
+        "model_median_ms": 519.4,
+        "model_p95_ms": 837.0,
+        "outcomes": {
+          "pass": 50,
+          "budget": 1,
+          "too_small": 1
+        }
+      },
+      "Garden_Chair": {
+        "n": 52,
+        "passed": 52,
+        "rate": 100.0,
+        "shutters": 52,
+        "rejected_shutters": 0,
+        "calls": 137,
+        "median_ms": 1702.2,
+        "p95_ms": 3379.1,
+        "model_median_ms": 533.6,
+        "model_p95_ms": 842.2,
+        "outcomes": {
+          "pass": 52
+        }
+      },
+      "Stop_Sign": {
+        "n": 24,
+        "passed": 21,
+        "rate": 87.5,
+        "shutters": 24,
+        "rejected_shutters": 3,
+        "calls": 58,
+        "median_ms": 1450.9,
+        "p95_ms": 3613.3,
+        "model_median_ms": 517.8,
+        "model_p95_ms": 1172.7,
+        "outcomes": {
+          "pass": 21,
+          "too_small": 3
+        }
+      },
+      "Street_Sign": {
+        "n": 32,
+        "passed": 24,
+        "rate": 75.0,
+        "shutters": 25,
+        "rejected_shutters": 1,
+        "calls": 85,
+        "median_ms": 1588.9,
+        "p95_ms": 3622.7,
+        "model_median_ms": 527.6,
+        "model_p95_ms": 955.7,
+        "outcomes": {
+          "give_up": 7,
+          "pass": 24,
+          "off_centre": 1
+        }
+      },
+      "bin": {
+        "n": 24,
+        "passed": 24,
+        "rate": 100.0,
+        "shutters": 24,
+        "rejected_shutters": 0,
+        "calls": 65,
+        "median_ms": 1632.5,
+        "p95_ms": 2527.7,
+        "model_median_ms": 514.9,
+        "model_p95_ms": 600.2,
+        "outcomes": {
+          "pass": 24
+        }
+      }
+    },
+    "regime": {
+      "near": {
+        "n": 128,
+        "passed": 118,
+        "rate": 92.19,
+        "shutters": 118,
+        "rejected_shutters": 0,
+        "calls": 275,
+        "median_ms": 1476.8,
+        "p95_ms": 2437.5,
+        "model_median_ms": 533.4,
+        "model_p95_ms": 906.8,
+        "outcomes": {
+          "pass": 118,
+          "give_up": 10
+        }
+      },
+      "wide": {
+        "n": 128,
+        "passed": 114,
+        "rate": 89.06,
+        "shutters": 120,
+        "rejected_shutters": 6,
+        "calls": 393,
+        "median_ms": 1881.4,
+        "p95_ms": 3622.6,
+        "model_median_ms": 487.5,
+        "model_p95_ms": 898.6,
+        "outcomes": {
+          "pass": 114,
+          "give_up": 7,
+          "off_centre": 2,
+          "budget": 1,
+          "too_small": 4
+        }
+      }
+    }
+  }
+}

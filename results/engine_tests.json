@@ -1,0 +1,33 @@
+{
+  "tests": [
+    {
+      "path": "GeometryProcessing.Unit.FTransform3<float>.FTransform_Comparisons",
+      "result": "Passed"
+    },
+    {
+      "path": "System.Engine.Texture2D.CreateTransient",
+      "result": "Passed"
+    },
+    {
+      "path": "System.Engine.VisualLogger.Logging events",
+      "result": "Passed"
+    },
+    {
+      "path": "System.Engine.VisualLogger.Logging segment shape",
+      "result": "Passed"
+    },
+    {
+      "path": "System.Engine.VisualLogger.Logging simple text",
+      "result": "Passed"
+    }
+  ],
+  "events": [
+    "LogAutomationCommandLine: Display: Found 5 automation tests based on 'GeometryProcessing.Unit.FTransform3+System.Engine.Texture2D.CreateTransient+System.Engine.VisualLogger'",
+    "LogAutomationController: Display: Test Completed. Result={Passed} Name={FTransform_Comparisons} Path={GeometryProcessing.Unit.FTransform3<float>.FTransform_Comparisons}",
+    "LogAutomationController: Display: Test Completed. Result={Passed} Name={CreateTransient} Path={System.Engine.Texture2D.CreateTransient}",
+    "LogAutomationController: Display: Test Completed. Result={Passed} Name={Logging events} Path={System.Engine.VisualLogger.Logging events}",
+    "LogAutomationController: Display: Test Completed. Result={Passed} Name={Logging segment shape} Path={System.Engine.VisualLogger.Logging segment shape}",
+    "LogAutomationController: Display: Test Completed. Result={Passed} Name={Logging simple text} Path={System.Engine.VisualLogger.Logging simple text}",
+    "LogAutomationCommandLine: Display: ...Automation Test Queue Empty 5 tests performed."
+  ]
+}

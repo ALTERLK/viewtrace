@@ -1,0 +1,8 @@
+* text=auto eol=lf
+cases/*.json -text whitespace=cr-at-eol
+docs/inspect.html binary
+*.zip binary
+*.pdf binary
+*.jpg binary
+*.png binary
+*.ps1 text eol=crlf

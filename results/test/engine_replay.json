@@ -1,0 +1,268 @@
+[
+ {
+  "id": "t163-2",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "aim",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t047-3",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "search",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t006-3",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "search",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t006-3",
+  "mode": "ray",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "search",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t160-3",
+  "mode": "ray",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t160-3",
+  "mode": "step",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t163-3",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "search",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t167-0",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t046-1",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t177-3",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "search",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t081-2",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "aim",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t162-2",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t162-2",
+  "mode": "ray",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "search",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t153-0",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t153-3",
+  "mode": "step",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "shutter"
+  ]
+ },
+ {
+  "id": "t153-3",
+  "mode": "ray",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "shutter"
+  ]
+ },
+ {
+  "id": "t166-0",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "aim",
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t157-2",
+  "mode": "step",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t157-2",
+  "mode": "ray",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t059-3",
+  "mode": "ray",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t059-3",
+  "mode": "step",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t173-2",
+  "mode": "step",
+  "outcome": "too_small",
+  "replay": "too_small",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ },
+ {
+  "id": "t081-1",
+  "mode": "step",
+  "outcome": "off_centre",
+  "replay": "off_centre",
+  "match": true,
+  "actions": [
+   "aim",
+   "shutter"
+  ]
+ }
+]

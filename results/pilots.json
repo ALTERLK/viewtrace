@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "development",
+    "split": "dev",
+    "complete_pairs": 64,
+    "passed": {
+      "step": 52,
+      "ray": 56
+    },
+    "excluded_from_primary": "Separate development split",
+    "gpu_layers_argument": 99,
+    "interrupted_case": null
+  },
+  {
+    "stage": "incomplete test batch",
+    "split": "test",
+    "complete_pairs": 64,
+    "passed": {
+      "step": 48,
+      "ray": 58
+    },
+    "excluded_from_primary": "Model timeout",
+    "gpu_layers_argument": 99,
+    "interrupted_case": "t128-3"
+  },
+  {
+    "stage": "incomplete test batch",
+    "split": "test",
+    "complete_pairs": 22,
+    "passed": {
+      "step": 18,
+      "ray": 20
+    },
+    "excluded_from_primary": "HTTP connection aborted",
+    "gpu_layers_argument": 12,
+    "interrupted_case": "t123-0"
+  }
+]

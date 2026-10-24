@@ -1,0 +1,2562 @@
+[
+ {
+  "anchor": "Basketball_Hoop_5",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 5,
+    "verdict": "pass",
+    "pixels": 1839,
+    "yaw_error": 0.043,
+    "pitch_error": -0.0517,
+    "bounds": [
+     365,
+     192,
+     413,
+     256
+    ]
+   },
+   {
+    "actor_id": 5,
+    "verdict": "pass",
+    "pixels": 1839,
+    "yaw_error": 0.043,
+    "pitch_error": -0.0517,
+    "bounds": [
+     365,
+     192,
+     413,
+     256
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Basketball_Hoop_12",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 2,
+    "verdict": "pass",
+    "pixels": 1274,
+    "yaw_error": 0.0332,
+    "pitch_error": -0.0481,
+    "bounds": [
+     368,
+     191,
+     412,
+     256
+    ]
+   },
+   {
+    "actor_id": 2,
+    "verdict": "pass",
+    "pixels": 1274,
+    "yaw_error": 0.0332,
+    "pitch_error": -0.0481,
+    "bounds": [
+     368,
+     191,
+     412,
+     256
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Basketball_Hoop_204",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 4,
+    "verdict": "pass",
+    "pixels": 2209,
+    "yaw_error": 0.0393,
+    "pitch_error": -0.054,
+    "bounds": [
+     364,
+     186,
+     418,
+     262
+    ]
+   },
+   {
+    "actor_id": 4,
+    "verdict": "pass",
+    "pixels": 2209,
+    "yaw_error": 0.0393,
+    "pitch_error": -0.054,
+    "bounds": [
+     364,
+     186,
+     418,
+     262
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Basketball_Hoop_9",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 6,
+    "verdict": "pass",
+    "pixels": 596,
+    "yaw_error": 0.0302,
+    "pitch_error": -0.044,
+    "bounds": [
+     366,
+     204,
+     408,
+     246
+    ]
+   },
+   {
+    "actor_id": 6,
+    "verdict": "pass",
+    "pixels": 596,
+    "yaw_error": 0.0302,
+    "pitch_error": -0.044,
+    "bounds": [
+     366,
+     204,
+     408,
+     246
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Basketball_Hoop_01_424",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 1,
+    "verdict": "pass",
+    "pixels": 2283,
+    "yaw_error": -0.0285,
+    "pitch_error": -0.0433,
+    "bounds": [
+     353,
+     191,
+     406,
+     258
+    ]
+   },
+   {
+    "actor_id": 1,
+    "verdict": "pass",
+    "pixels": 2283,
+    "yaw_error": -0.0285,
+    "pitch_error": -0.0433,
+    "bounds": [
+     353,
+     191,
+     406,
+     258
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Basketball_Hoop_178",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 3,
+    "verdict": "pass",
+    "pixels": 1563,
+    "yaw_error": 0.019,
+    "pitch_error": -0.0088,
+    "bounds": [
+     367,
+     188,
+     415,
+     259
+    ]
+   },
+   {
+    "actor_id": 3,
+    "verdict": "pass",
+    "pixels": 1563,
+    "yaw_error": 0.019,
+    "pitch_error": -0.0088,
+    "bounds": [
+     367,
+     188,
+     415,
+     259
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_7",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 160,
+    "verdict": "pass",
+    "pixels": 2135,
+    "yaw_error": 0.0127,
+    "pitch_error": -0.6064,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   },
+   {
+    "actor_id": 160,
+    "verdict": "pass",
+    "pixels": 2135,
+    "yaw_error": 0.0127,
+    "pitch_error": -0.6064,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_111",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 157,
+    "verdict": "pass",
+    "pixels": 2133,
+    "yaw_error": 0.0113,
+    "pitch_error": -0.6081,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   },
+   {
+    "actor_id": 157,
+    "verdict": "pass",
+    "pixels": 2133,
+    "yaw_error": 0.0113,
+    "pitch_error": -0.6081,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_02_8",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 154,
+    "verdict": "pass",
+    "pixels": 1446,
+    "yaw_error": 0.0032,
+    "pitch_error": -0.011,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   },
+   {
+    "actor_id": 154,
+    "verdict": "pass",
+    "pixels": 1446,
+    "yaw_error": 0.0032,
+    "pitch_error": -0.011,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_108",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 155,
+    "verdict": "pass",
+    "pixels": 1444,
+    "yaw_error": 0.0036,
+    "pitch_error": -0.0147,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   },
+   {
+    "actor_id": 155,
+    "verdict": "pass",
+    "pixels": 1444,
+    "yaw_error": 0.0036,
+    "pitch_error": -0.0147,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_01_16",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 153,
+    "verdict": "pass",
+    "pixels": 2134,
+    "yaw_error": 0.012,
+    "pitch_error": -0.6073,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   },
+   {
+    "actor_id": 153,
+    "verdict": "pass",
+    "pixels": 2134,
+    "yaw_error": 0.012,
+    "pitch_error": -0.6073,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_22",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 159,
+    "verdict": "pass",
+    "pixels": 1444,
+    "yaw_error": 0.0036,
+    "pitch_error": -0.0147,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   },
+   {
+    "actor_id": 159,
+    "verdict": "pass",
+    "pixels": 1444,
+    "yaw_error": 0.0036,
+    "pitch_error": -0.0147,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_11",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 156,
+    "verdict": "pass",
+    "pixels": 1446,
+    "yaw_error": 0.0032,
+    "pitch_error": -0.011,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   },
+   {
+    "actor_id": 156,
+    "verdict": "pass",
+    "pixels": 1446,
+    "yaw_error": 0.0032,
+    "pitch_error": -0.011,
+    "bounds": [
+     363,
+     203,
+     404,
+     244
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Stop_Sign_19",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 158,
+    "verdict": "pass",
+    "pixels": 2136,
+    "yaw_error": 0.0135,
+    "pitch_error": -0.6055,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   },
+   {
+    "actor_id": 158,
+    "verdict": "pass",
+    "pixels": 2136,
+    "yaw_error": 0.0135,
+    "pitch_error": -0.6055,
+    "bounds": [
+     364,
+     176,
+     404,
+     362
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_12",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 165,
+    "verdict": "pass",
+    "pixels": 1939,
+    "yaw_error": -0.0026,
+    "pitch_error": -0.0023,
+    "bounds": [
+     353,
+     174,
+     416,
+     362
+    ]
+   },
+   {
+    "actor_id": 165,
+    "verdict": "pass",
+    "pixels": 1939,
+    "yaw_error": -0.0026,
+    "pitch_error": -0.0023,
+    "bounds": [
+     353,
+     174,
+     416,
+     362
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_02_26",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 162,
+    "verdict": "pass",
+    "pixels": 1745,
+    "yaw_error": -0.0521,
+    "pitch_error": -0.0569,
+    "bounds": [
+     346,
+     164,
+     421,
+     360
+    ]
+   },
+   {
+    "actor_id": 162,
+    "verdict": "pass",
+    "pixels": 1745,
+    "yaw_error": -0.0521,
+    "pitch_error": -0.0569,
+    "bounds": [
+     346,
+     164,
+     421,
+     360
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_119",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 164,
+    "verdict": "pass",
+    "pixels": 1335,
+    "yaw_error": 0.0126,
+    "pitch_error": 0.4883,
+    "bounds": [
+     380,
+     111,
+     388,
+     330
+    ]
+   },
+   {
+    "actor_id": 164,
+    "verdict": "pass",
+    "pixels": 1335,
+    "yaw_error": 0.0126,
+    "pitch_error": 0.4883,
+    "bounds": [
+     380,
+     111,
+     388,
+     330
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_116",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 163,
+    "verdict": "pass",
+    "pixels": 1783,
+    "yaw_error": 0.0313,
+    "pitch_error": -0.0214,
+    "bounds": [
+     358,
+     177,
+     408,
+     359
+    ]
+   },
+   {
+    "actor_id": 163,
+    "verdict": "pass",
+    "pixels": 1783,
+    "yaw_error": 0.0313,
+    "pitch_error": -0.0214,
+    "bounds": [
+     358,
+     177,
+     408,
+     359
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_122",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 166,
+    "verdict": "pass",
+    "pixels": 2542,
+    "yaw_error": 0.0048,
+    "pitch_error": 0.5118,
+    "bounds": [
+     351,
+     163,
+     417,
+     380
+    ]
+   },
+   {
+    "actor_id": 166,
+    "verdict": "pass",
+    "pixels": 2542,
+    "yaw_error": 0.0048,
+    "pitch_error": 0.5118,
+    "bounds": [
+     351,
+     163,
+     417,
+     380
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_29",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 169,
+    "verdict": "pass",
+    "pixels": 745,
+    "yaw_error": 0.0481,
+    "pitch_error": -0.2379,
+    "bounds": [
+     365,
+     183,
+     407,
+     341
+    ]
+   },
+   {
+    "actor_id": 169,
+    "verdict": "pass",
+    "pixels": 746,
+    "yaw_error": 0.0515,
+    "pitch_error": -0.233,
+    "bounds": [
+     365,
+     183,
+     406,
+     342
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_22",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 168,
+    "verdict": "pass",
+    "pixels": 1129,
+    "yaw_error": -0.0034,
+    "pitch_error": 0.2463,
+    "bounds": [
+     353,
+     187,
+     413,
+     329
+    ]
+   },
+   {
+    "actor_id": 168,
+    "verdict": "pass",
+    "pixels": 1129,
+    "yaw_error": -0.0034,
+    "pitch_error": 0.2463,
+    "bounds": [
+     353,
+     187,
+     413,
+     329
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_01_4",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 161,
+    "verdict": "pass",
+    "pixels": 1139,
+    "yaw_error": -0.0058,
+    "pitch_error": 0.0789,
+    "bounds": [
+     359,
+     181,
+     409,
+     328
+    ]
+   },
+   {
+    "actor_id": 161,
+    "verdict": "pass",
+    "pixels": 1139,
+    "yaw_error": -0.0058,
+    "pitch_error": 0.0789,
+    "bounds": [
+     359,
+     181,
+     409,
+     328
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_7",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 170,
+    "verdict": "pass",
+    "pixels": 2227,
+    "yaw_error": 0.0215,
+    "pitch_error": 0.6231,
+    "bounds": [
+     345,
+     167,
+     423,
+     371
+    ]
+   },
+   {
+    "actor_id": 170,
+    "verdict": "pass",
+    "pixels": 2227,
+    "yaw_error": 0.0215,
+    "pitch_error": 0.6231,
+    "bounds": [
+     345,
+     167,
+     423,
+     371
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Street_Sign_19",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 167,
+    "verdict": "pass",
+    "pixels": 2778,
+    "yaw_error": 0.0105,
+    "pitch_error": 0.02,
+    "bounds": [
+     349,
+     160,
+     421,
+     375
+    ]
+   },
+   {
+    "actor_id": 167,
+    "verdict": "pass",
+    "pixels": 2778,
+    "yaw_error": 0.0105,
+    "pitch_error": 0.02,
+    "bounds": [
+     349,
+     160,
+     421,
+     375
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_02_7",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 172,
+    "verdict": "pass",
+    "pixels": 3802,
+    "yaw_error": -0.0374,
+    "pitch_error": -0.0268,
+    "bounds": [
+     366,
+     168,
+     400,
+     281
+    ]
+   },
+   {
+    "actor_id": 172,
+    "verdict": "pass",
+    "pixels": 3802,
+    "yaw_error": -0.0374,
+    "pitch_error": -0.0268,
+    "bounds": [
+     366,
+     168,
+     400,
+     281
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_38",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 178,
+    "verdict": "pass",
+    "pixels": 5800,
+    "yaw_error": -0.0009,
+    "pitch_error": -0.0065,
+    "bounds": [
+     357,
+     169,
+     410,
+     282
+    ]
+   },
+   {
+    "actor_id": 178,
+    "verdict": "pass",
+    "pixels": 5800,
+    "yaw_error": -0.0009,
+    "pitch_error": -0.0065,
+    "bounds": [
+     357,
+     169,
+     410,
+     282
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_25",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 175,
+    "verdict": "pass",
+    "pixels": 6936,
+    "yaw_error": 0.0112,
+    "pitch_error": -0.0157,
+    "bounds": [
+     355,
+     164,
+     413,
+     287
+    ]
+   },
+   {
+    "actor_id": 175,
+    "verdict": "pass",
+    "pixels": 6936,
+    "yaw_error": 0.0112,
+    "pitch_error": -0.0157,
+    "bounds": [
+     355,
+     164,
+     413,
+     287
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_01_5",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 171,
+    "verdict": "pass",
+    "pixels": 2407,
+    "yaw_error": -0.0254,
+    "pitch_error": -0.0585,
+    "bounds": [
+     369,
+     185,
+     413,
+     278
+    ]
+   },
+   {
+    "actor_id": 171,
+    "verdict": "pass",
+    "pixels": 2407,
+    "yaw_error": -0.0254,
+    "pitch_error": -0.0585,
+    "bounds": [
+     369,
+     185,
+     413,
+     278
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_28",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 176,
+    "verdict": "pass",
+    "pixels": 3489,
+    "yaw_error": 0.0092,
+    "pitch_error": 0.0083,
+    "bounds": [
+     365,
+     178,
+     403,
+     269
+    ]
+   },
+   {
+    "actor_id": 176,
+    "verdict": "pass",
+    "pixels": 3489,
+    "yaw_error": 0.0092,
+    "pitch_error": 0.0083,
+    "bounds": [
+     365,
+     178,
+     403,
+     269
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_35",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 177,
+    "verdict": "pass",
+    "pixels": 6557,
+    "yaw_error": 0.0029,
+    "pitch_error": 0.011,
+    "bounds": [
+     353,
+     168,
+     414,
+     279
+    ]
+   },
+   {
+    "actor_id": 177,
+    "verdict": "pass",
+    "pixels": 6557,
+    "yaw_error": 0.0029,
+    "pitch_error": 0.011,
+    "bounds": [
+     353,
+     168,
+     414,
+     279
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_13",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 173,
+    "verdict": "pass",
+    "pixels": 6201,
+    "yaw_error": 0.0014,
+    "pitch_error": 0.0077,
+    "bounds": [
+     354,
+     170,
+     413,
+     278
+    ]
+   },
+   {
+    "actor_id": 173,
+    "verdict": "pass",
+    "pixels": 6201,
+    "yaw_error": 0.0014,
+    "pitch_error": 0.0077,
+    "bounds": [
+     354,
+     170,
+     413,
+     278
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "bin_22",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 174,
+    "verdict": "pass",
+    "pixels": 5643,
+    "yaw_error": -0.0082,
+    "pitch_error": -0.013,
+    "bounds": [
+     359,
+     166,
+     408,
+     283
+    ]
+   },
+   {
+    "actor_id": 174,
+    "verdict": "pass",
+    "pixels": 5643,
+    "yaw_error": -0.0082,
+    "pitch_error": -0.013,
+    "bounds": [
+     359,
+     166,
+     408,
+     283
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_18",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 13,
+    "verdict": "pass",
+    "pixels": 2802,
+    "yaw_error": 0.0477,
+    "pitch_error": 0.0184,
+    "bounds": [
+     345,
+     196,
+     435,
+     267
+    ]
+   },
+   {
+    "actor_id": 13,
+    "verdict": "pass",
+    "pixels": 2802,
+    "yaw_error": 0.0477,
+    "pitch_error": 0.0184,
+    "bounds": [
+     345,
+     196,
+     435,
+     267
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_183",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 15,
+    "verdict": "pass",
+    "pixels": 3775,
+    "yaw_error": -0.0231,
+    "pitch_error": -0.0075,
+    "bounds": [
+     336,
+     187,
+     438,
+     279
+    ]
+   },
+   {
+    "actor_id": 15,
+    "verdict": "pass",
+    "pixels": 3775,
+    "yaw_error": -0.0231,
+    "pitch_error": -0.0075,
+    "bounds": [
+     336,
+     187,
+     438,
+     279
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_66",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 30,
+    "verdict": "pass",
+    "pixels": 2577,
+    "yaw_error": -0.0555,
+    "pitch_error": -0.0362,
+    "bounds": [
+     339,
+     193,
+     416,
+     268
+    ]
+   },
+   {
+    "actor_id": 30,
+    "verdict": "pass",
+    "pixels": 2577,
+    "yaw_error": -0.0555,
+    "pitch_error": -0.0362,
+    "bounds": [
+     339,
+     193,
+     416,
+     268
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_228",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 21,
+    "verdict": "pass",
+    "pixels": 3961,
+    "yaw_error": 0.0165,
+    "pitch_error": -0.0196,
+    "bounds": [
+     342,
+     188,
+     440,
+     279
+    ]
+   },
+   {
+    "actor_id": 21,
+    "verdict": "pass",
+    "pixels": 3961,
+    "yaw_error": 0.0165,
+    "pitch_error": -0.0196,
+    "bounds": [
+     342,
+     188,
+     440,
+     279
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_15",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 11,
+    "verdict": "pass",
+    "pixels": 1426,
+    "yaw_error": 0.0601,
+    "pitch_error": 0.007,
+    "bounds": [
+     356,
+     195,
+     437,
+     280
+    ]
+   },
+   {
+    "actor_id": 11,
+    "verdict": "pass",
+    "pixels": 1426,
+    "yaw_error": 0.0601,
+    "pitch_error": 0.007,
+    "bounds": [
+     356,
+     195,
+     437,
+     280
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_3",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 24,
+    "verdict": "pass",
+    "pixels": 1402,
+    "yaw_error": 0.1032,
+    "pitch_error": -0.0739,
+    "bounds": [
+     363,
+     193,
+     408,
+     264
+    ]
+   },
+   {
+    "actor_id": 24,
+    "verdict": "pass",
+    "pixels": 1402,
+    "yaw_error": 0.1032,
+    "pitch_error": -0.0739,
+    "bounds": [
+     363,
+     193,
+     408,
+     264
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_13",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 10,
+    "verdict": "pass",
+    "pixels": 1898,
+    "yaw_error": -0.0271,
+    "pitch_error": 0.0069,
+    "bounds": [
+     352,
+     196,
+     423,
+     261
+    ]
+   },
+   {
+    "actor_id": 10,
+    "verdict": "pass",
+    "pixels": 1897,
+    "yaw_error": -0.0277,
+    "pitch_error": 0.0094,
+    "bounds": [
+     352,
+     196,
+     423,
+     261
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_4",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 26,
+    "verdict": "pass",
+    "pixels": 873,
+    "yaw_error": 0.0093,
+    "pitch_error": 0.0063,
+    "bounds": [
+     345,
+     210,
+     406,
+     239
+    ]
+   },
+   {
+    "actor_id": 26,
+    "verdict": "pass",
+    "pixels": 873,
+    "yaw_error": 0.0093,
+    "pitch_error": 0.0063,
+    "bounds": [
+     345,
+     210,
+     406,
+     239
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_69",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 31,
+    "verdict": "pass",
+    "pixels": 2998,
+    "yaw_error": 0.0209,
+    "pitch_error": 0.0011,
+    "bounds": [
+     348,
+     192,
+     432,
+     271
+    ]
+   },
+   {
+    "actor_id": 31,
+    "verdict": "pass",
+    "pixels": 2998,
+    "yaw_error": 0.0209,
+    "pitch_error": 0.0011,
+    "bounds": [
+     348,
+     192,
+     432,
+     271
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_63",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 29,
+    "verdict": "pass",
+    "pixels": 1597,
+    "yaw_error": -0.0285,
+    "pitch_error": -0.0121,
+    "bounds": [
+     341,
+     199,
+     416,
+     253
+    ]
+   },
+   {
+    "actor_id": 29,
+    "verdict": "pass",
+    "pixels": 1597,
+    "yaw_error": -0.0285,
+    "pitch_error": -0.0121,
+    "bounds": [
+     341,
+     199,
+     416,
+     253
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_192",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 18,
+    "verdict": "pass",
+    "pixels": 906,
+    "yaw_error": -0.0212,
+    "pitch_error": -0.0185,
+    "bounds": [
+     370,
+     195,
+     406,
+     258
+    ]
+   },
+   {
+    "actor_id": 18,
+    "verdict": "pass",
+    "pixels": 906,
+    "yaw_error": -0.0212,
+    "pitch_error": -0.0185,
+    "bounds": [
+     370,
+     195,
+     406,
+     258
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_197",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 20,
+    "verdict": "pass",
+    "pixels": 4583,
+    "yaw_error": 0.0214,
+    "pitch_error": -0.012,
+    "bounds": [
+     339,
+     185,
+     444,
+     283
+    ]
+   },
+   {
+    "actor_id": 20,
+    "verdict": "pass",
+    "pixels": 4583,
+    "yaw_error": 0.0214,
+    "pitch_error": -0.012,
+    "bounds": [
+     339,
+     185,
+     444,
+     283
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_11",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 9,
+    "verdict": "pass",
+    "pixels": 2009,
+    "yaw_error": -0.0002,
+    "pitch_error": 0.0198,
+    "bounds": [
+     342,
+     200,
+     417,
+     263
+    ]
+   },
+   {
+    "actor_id": 9,
+    "verdict": "pass",
+    "pixels": 2009,
+    "yaw_error": -0.0002,
+    "pitch_error": 0.0198,
+    "bounds": [
+     342,
+     200,
+     417,
+     263
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_01_53",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 7,
+    "verdict": "pass",
+    "pixels": 879,
+    "yaw_error": -0.0744,
+    "pitch_error": -0.0045,
+    "bounds": [
+     342,
+     199,
+     405,
+     276
+    ]
+   },
+   {
+    "actor_id": 7,
+    "verdict": "pass",
+    "pixels": 879,
+    "yaw_error": -0.0744,
+    "pitch_error": -0.0045,
+    "bounds": [
+     342,
+     199,
+     405,
+     276
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_184",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 16,
+    "verdict": "pass",
+    "pixels": 2273,
+    "yaw_error": -0.0246,
+    "pitch_error": 0.0024,
+    "bounds": [
+     338,
+     198,
+     417,
+     263
+    ]
+   },
+   {
+    "actor_id": 16,
+    "verdict": "pass",
+    "pixels": 2273,
+    "yaw_error": -0.0246,
+    "pitch_error": 0.0024,
+    "bounds": [
+     338,
+     198,
+     417,
+     263
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Bench_23",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 22,
+    "verdict": "pass",
+    "pixels": 1860,
+    "yaw_error": -0.0153,
+    "pitch_error": -0.0047,
+    "bounds": [
+     347,
+     197,
+     410,
+     261
+    ]
+   },
+   {
+    "actor_id": 22,
+    "verdict": "pass",
+    "pixels": 1860,
+    "yaw_error": -0.0153,
+    "pitch_error": -0.0047,
+    "bounds": [
+     347,
+     197,
+     410,
+     261
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_25",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 128,
+    "verdict": "pass",
+    "pixels": 2519,
+    "yaw_error": 0.0052,
+    "pitch_error": -0.0168,
+    "bounds": [
+     353,
+     174,
+     427,
+     280
+    ]
+   },
+   {
+    "actor_id": 128,
+    "verdict": "pass",
+    "pixels": 2519,
+    "yaw_error": 0.0052,
+    "pitch_error": -0.0168,
+    "bounds": [
+     353,
+     174,
+     427,
+     280
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_28",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 131,
+    "verdict": "pass",
+    "pixels": 4885,
+    "yaw_error": 0.0191,
+    "pitch_error": -0.0107,
+    "bounds": [
+     329,
+     164,
+     422,
+     295
+    ]
+   },
+   {
+    "actor_id": 131,
+    "verdict": "pass",
+    "pixels": 4885,
+    "yaw_error": 0.0191,
+    "pitch_error": -0.0107,
+    "bounds": [
+     329,
+     164,
+     422,
+     295
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_30",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 134,
+    "verdict": "pass",
+    "pixels": 2424,
+    "yaw_error": 0.0384,
+    "pitch_error": 0.0207,
+    "bounds": [
+     336,
+     162,
+     411,
+     279
+    ]
+   },
+   {
+    "actor_id": 134,
+    "verdict": "pass",
+    "pixels": 2424,
+    "yaw_error": 0.0384,
+    "pitch_error": 0.0207,
+    "bounds": [
+     336,
+     162,
+     411,
+     279
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_36",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 140,
+    "verdict": "pass",
+    "pixels": 1746,
+    "yaw_error": 0.0361,
+    "pitch_error": -0.0903,
+    "bounds": [
+     324,
+     182,
+     404,
+     310
+    ]
+   },
+   {
+    "actor_id": 140,
+    "verdict": "pass",
+    "pixels": 1746,
+    "yaw_error": 0.0361,
+    "pitch_error": -0.0903,
+    "bounds": [
+     324,
+     182,
+     404,
+     310
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_37",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 141,
+    "verdict": "pass",
+    "pixels": 2492,
+    "yaw_error": 0.0116,
+    "pitch_error": -0.0036,
+    "bounds": [
+     343,
+     178,
+     411,
+     272
+    ]
+   },
+   {
+    "actor_id": 141,
+    "verdict": "pass",
+    "pixels": 2492,
+    "yaw_error": 0.0116,
+    "pitch_error": -0.0036,
+    "bounds": [
+     343,
+     178,
+     411,
+     272
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_6",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 149,
+    "verdict": "pass",
+    "pixels": 2749,
+    "yaw_error": 0.0213,
+    "pitch_error": 0.0075,
+    "bounds": [
+     342,
+     162,
+     416,
+     276
+    ]
+   },
+   {
+    "actor_id": 149,
+    "verdict": "pass",
+    "pixels": 2749,
+    "yaw_error": 0.0213,
+    "pitch_error": 0.0075,
+    "bounds": [
+     342,
+     162,
+     416,
+     276
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_20",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 121,
+    "verdict": "pass",
+    "pixels": 2464,
+    "yaw_error": 0.0247,
+    "pitch_error": 0.0203,
+    "bounds": [
+     341,
+     172,
+     413,
+     272
+    ]
+   },
+   {
+    "actor_id": 121,
+    "verdict": "pass",
+    "pixels": 2464,
+    "yaw_error": 0.0247,
+    "pitch_error": 0.0203,
+    "bounds": [
+     341,
+     172,
+     413,
+     272
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_9",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 152,
+    "verdict": "pass",
+    "pixels": 2941,
+    "yaw_error": -0.0408,
+    "pitch_error": -0.0293,
+    "bounds": [
+     359,
+     170,
+     415,
+     300
+    ]
+   },
+   {
+    "actor_id": 152,
+    "verdict": "pass",
+    "pixels": 2941,
+    "yaw_error": -0.0408,
+    "pitch_error": -0.0293,
+    "bounds": [
+     359,
+     170,
+     415,
+     300
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_34",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 138,
+    "verdict": "pass",
+    "pixels": 1622,
+    "yaw_error": 0.0128,
+    "pitch_error": -0.0002,
+    "bounds": [
+     351,
+     160,
+     413,
+     260
+    ]
+   },
+   {
+    "actor_id": 138,
+    "verdict": "pass",
+    "pixels": 1622,
+    "yaw_error": 0.0128,
+    "pitch_error": -0.0002,
+    "bounds": [
+     351,
+     160,
+     413,
+     260
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_210",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 124,
+    "verdict": "pass",
+    "pixels": 4146,
+    "yaw_error": 0.0148,
+    "pitch_error": -0.0074,
+    "bounds": [
+     333,
+     168,
+     419,
+     288
+    ]
+   },
+   {
+    "actor_id": 124,
+    "verdict": "pass",
+    "pixels": 4146,
+    "yaw_error": 0.0148,
+    "pitch_error": -0.0074,
+    "bounds": [
+     333,
+     168,
+     419,
+     288
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_17",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 114,
+    "verdict": "pass",
+    "pixels": 1174,
+    "yaw_error": 0.0404,
+    "pitch_error": -0.0082,
+    "bounds": [
+     364,
+     165,
+     406,
+     258
+    ]
+   },
+   {
+    "actor_id": 114,
+    "verdict": "pass",
+    "pixels": 1174,
+    "yaw_error": 0.0404,
+    "pitch_error": -0.0082,
+    "bounds": [
+     364,
+     165,
+     406,
+     258
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_31",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 135,
+    "verdict": "pass",
+    "pixels": 1262,
+    "yaw_error": 0.0009,
+    "pitch_error": -0.0246,
+    "bounds": [
+     333,
+     174,
+     421,
+     298
+    ]
+   },
+   {
+    "actor_id": 135,
+    "verdict": "pass",
+    "pixels": 1262,
+    "yaw_error": 0.0009,
+    "pitch_error": -0.0246,
+    "bounds": [
+     333,
+     174,
+     421,
+     298
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_13",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 108,
+    "verdict": "pass",
+    "pixels": 1123,
+    "yaw_error": 0.0323,
+    "pitch_error": -0.0057,
+    "bounds": [
+     338,
+     190,
+     401,
+     283
+    ]
+   },
+   {
+    "actor_id": 108,
+    "verdict": "pass",
+    "pixels": 1123,
+    "yaw_error": 0.0323,
+    "pitch_error": -0.0057,
+    "bounds": [
+     338,
+     190,
+     401,
+     283
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_171",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 115,
+    "verdict": "pass",
+    "pixels": 2779,
+    "yaw_error": 0.0107,
+    "pitch_error": 0.0369,
+    "bounds": [
+     338,
+     168,
+     415,
+     276
+    ]
+   },
+   {
+    "actor_id": 115,
+    "verdict": "pass",
+    "pixels": 2779,
+    "yaw_error": 0.0107,
+    "pitch_error": 0.0369,
+    "bounds": [
+     338,
+     168,
+     415,
+     276
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_181",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 118,
+    "verdict": "pass",
+    "pixels": 2154,
+    "yaw_error": -0.0208,
+    "pitch_error": 0.0462,
+    "bounds": [
+     348,
+     151,
+     421,
+     267
+    ]
+   },
+   {
+    "actor_id": 118,
+    "verdict": "pass",
+    "pixels": 2154,
+    "yaw_error": -0.0208,
+    "pitch_error": 0.0462,
+    "bounds": [
+     348,
+     151,
+     421,
+     267
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Garden_Chair_21",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 123,
+    "verdict": "pass",
+    "pixels": 1761,
+    "yaw_error": 0.0355,
+    "pitch_error": -0.0187,
+    "bounds": [
+     324,
+     174,
+     405,
+     286
+    ]
+   },
+   {
+    "actor_id": 123,
+    "verdict": "pass",
+    "pixels": 1761,
+    "yaw_error": 0.0355,
+    "pitch_error": -0.0187,
+    "bounds": [
+     324,
+     174,
+     405,
+     286
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_100",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 36,
+    "verdict": "pass",
+    "pixels": 8584,
+    "yaw_error": 0.0061,
+    "pitch_error": 0.0217,
+    "bounds": [
+     328,
+     177,
+     440,
+     269
+    ]
+   },
+   {
+    "actor_id": 36,
+    "verdict": "pass",
+    "pixels": 8584,
+    "yaw_error": 0.0061,
+    "pitch_error": 0.0217,
+    "bounds": [
+     328,
+     177,
+     440,
+     269
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_54",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 83,
+    "verdict": "pass",
+    "pixels": 6277,
+    "yaw_error": 0.01,
+    "pitch_error": 0.0057,
+    "bounds": [
+     330,
+     186,
+     433,
+     260
+    ]
+   },
+   {
+    "actor_id": 83,
+    "verdict": "pass",
+    "pixels": 6277,
+    "yaw_error": 0.01,
+    "pitch_error": 0.0057,
+    "bounds": [
+     330,
+     186,
+     433,
+     260
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_39",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 67,
+    "verdict": "pass",
+    "pixels": 1528,
+    "yaw_error": 0.0034,
+    "pitch_error": 0.0924,
+    "bounds": [
+     308,
+     200,
+     472,
+     262
+    ]
+   },
+   {
+    "actor_id": 67,
+    "verdict": "pass",
+    "pixels": 1528,
+    "yaw_error": 0.0034,
+    "pitch_error": 0.0924,
+    "bounds": [
+     308,
+     200,
+     472,
+     262
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_66",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 94,
+    "verdict": "pass",
+    "pixels": 8670,
+    "yaw_error": -0.0279,
+    "pitch_error": 0.0072,
+    "bounds": [
+     321,
+     180,
+     445,
+     269
+    ]
+   },
+   {
+    "actor_id": 94,
+    "verdict": "pass",
+    "pixels": 8670,
+    "yaw_error": -0.0279,
+    "pitch_error": 0.0072,
+    "bounds": [
+     321,
+     180,
+     445,
+     269
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_52",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 81,
+    "verdict": "pass",
+    "pixels": 6135,
+    "yaw_error": -0.1063,
+    "pitch_error": 0.0393,
+    "bounds": [
+     249,
+     185,
+     456,
+     255
+    ]
+   },
+   {
+    "actor_id": 81,
+    "verdict": "pass",
+    "pixels": 6135,
+    "yaw_error": -0.1063,
+    "pitch_error": 0.0393,
+    "bounds": [
+     249,
+     185,
+     456,
+     255
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_25",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 54,
+    "verdict": "pass",
+    "pixels": 7802,
+    "yaw_error": 0.0617,
+    "pitch_error": -0.01,
+    "bounds": [
+     309,
+     186,
+     461,
+     255
+    ]
+   },
+   {
+    "actor_id": 54,
+    "verdict": "pass",
+    "pixels": 7802,
+    "yaw_error": 0.0617,
+    "pitch_error": -0.01,
+    "bounds": [
+     309,
+     186,
+     461,
+     255
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_38",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 66,
+    "verdict": "pass",
+    "pixels": 15014,
+    "yaw_error": -0.1372,
+    "pitch_error": 0.0127,
+    "bounds": [
+     269,
+     175,
+     487,
+     274
+    ]
+   },
+   {
+    "actor_id": 66,
+    "verdict": "pass",
+    "pixels": 15014,
+    "yaw_error": -0.1372,
+    "pitch_error": 0.0127,
+    "bounds": [
+     269,
+     175,
+     487,
+     274
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_87",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 101,
+    "verdict": "pass",
+    "pixels": 10581,
+    "yaw_error": 0.1967,
+    "pitch_error": 0.0315,
+    "bounds": [
+     288,
+     186,
+     510,
+     282
+    ]
+   },
+   {
+    "actor_id": 101,
+    "verdict": "pass",
+    "pixels": 10581,
+    "yaw_error": 0.1967,
+    "pitch_error": 0.0315,
+    "bounds": [
+     288,
+     186,
+     510,
+     282
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_29",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 58,
+    "verdict": "pass",
+    "pixels": 4025,
+    "yaw_error": -0.005,
+    "pitch_error": 0.0344,
+    "bounds": [
+     323,
+     184,
+     444,
+     268
+    ]
+   },
+   {
+    "actor_id": 58,
+    "verdict": "pass",
+    "pixels": 4025,
+    "yaw_error": -0.005,
+    "pitch_error": 0.0344,
+    "bounds": [
+     323,
+     184,
+     444,
+     268
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_55",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 84,
+    "verdict": "pass",
+    "pixels": 11334,
+    "yaw_error": -0.0685,
+    "pitch_error": 0.0099,
+    "bounds": [
+     293,
+     182,
+     469,
+     270
+    ]
+   },
+   {
+    "actor_id": 84,
+    "verdict": "pass",
+    "pixels": 11334,
+    "yaw_error": -0.0685,
+    "pitch_error": 0.0099,
+    "bounds": [
+     293,
+     182,
+     469,
+     270
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_135",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 46,
+    "verdict": "pass",
+    "pixels": 4890,
+    "yaw_error": 0.0225,
+    "pitch_error": -0.0168,
+    "bounds": [
+     338,
+     191,
+     430,
+     252
+    ]
+   },
+   {
+    "actor_id": 46,
+    "verdict": "pass",
+    "pixels": 4890,
+    "yaw_error": 0.0225,
+    "pitch_error": -0.0168,
+    "bounds": [
+     338,
+     191,
+     430,
+     252
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_30",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 59,
+    "verdict": "pass",
+    "pixels": 4353,
+    "yaw_error": -0.1793,
+    "pitch_error": 0.0271,
+    "bounds": [
+     305,
+     200,
+     448,
+     269
+    ]
+   },
+   {
+    "actor_id": 59,
+    "verdict": "pass",
+    "pixels": 4353,
+    "yaw_error": -0.1793,
+    "pitch_error": 0.0271,
+    "bounds": [
+     305,
+     200,
+     448,
+     269
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_117",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 41,
+    "verdict": "pass",
+    "pixels": 10749,
+    "yaw_error": 0.0763,
+    "pitch_error": 0.0077,
+    "bounds": [
+     296,
+     184,
+     478,
+     264
+    ]
+   },
+   {
+    "actor_id": 41,
+    "verdict": "pass",
+    "pixels": 10749,
+    "yaw_error": 0.0763,
+    "pitch_error": 0.0077,
+    "bounds": [
+     296,
+     184,
+     478,
+     264
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_139",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 47,
+    "verdict": "pass",
+    "pixels": 4728,
+    "yaw_error": 0.1009,
+    "pitch_error": -0.0925,
+    "bounds": [
+     291,
+     191,
+     499,
+     266
+    ]
+   },
+   {
+    "actor_id": 47,
+    "verdict": "pass",
+    "pixels": 4728,
+    "yaw_error": 0.1009,
+    "pitch_error": -0.0925,
+    "bounds": [
+     291,
+     191,
+     499,
+     266
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_7",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 96,
+    "verdict": "pass",
+    "pixels": 8979,
+    "yaw_error": 0.0647,
+    "pitch_error": 0.0211,
+    "bounds": [
+     301,
+     182,
+     467,
+     263
+    ]
+   },
+   {
+    "actor_id": 96,
+    "verdict": "pass",
+    "pixels": 8976,
+    "yaw_error": 0.0636,
+    "pitch_error": 0.0197,
+    "bounds": [
+     301,
+     182,
+     467,
+     263
+    ]
+   }
+  ]
+ },
+ {
+  "anchor": "Car_10",
+  "valid": true,
+  "frames": [
+   {
+    "actor_id": 35,
+    "verdict": "pass",
+    "pixels": 6512,
+    "yaw_error": -0.0253,
+    "pitch_error": 0.0054,
+    "bounds": [
+     314,
+     186,
+     450,
+     256
+    ]
+   },
+   {
+    "actor_id": 35,
+    "verdict": "pass",
+    "pixels": 6512,
+    "yaw_error": -0.0253,
+    "pitch_error": 0.0054,
+    "bounds": [
+     314,
+     186,
+     450,
+     256
+    ]
+   }
+  ]
+ }
+]

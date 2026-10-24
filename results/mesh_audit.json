@@ -1,0 +1,3384 @@
+[
+ {
+  "actor": "Basketball_Hoop_01_424",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Basketball_Hoop_12",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Basketball_Hoop_178",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Basketball_Hoop_204",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Basketball_Hoop_5",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Basketball_Hoop_9",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_01_53",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_10",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_11",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_13",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_15",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_16",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_18",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_181",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_183",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_184",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_188",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_192",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_195",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_197",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_228",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_23",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_25",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_3",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_32",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_4",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_56",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_60",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_63",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_66",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_69",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_71",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Bench_84",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_01_32",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_10",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_100",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_103",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_107",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_11",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_112",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_117",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_12",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_127",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_129",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_132",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_135",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_139",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_14",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_142",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_17",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_18",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_20",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_21",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_25",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_26",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_27",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_28",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_29",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_30",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_32",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_33",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_34",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_35",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_36",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_37",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_38",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_39",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_4",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_40",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_41",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_42",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_43",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_44",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_45",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_46",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_47",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_48",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_49",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_50",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_51",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_52",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_53",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_54",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_55",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_56",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_57",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_58",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_59",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_60",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_62",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_63",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_64",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_65",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_66",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_69",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_7",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_74",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_77",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_80",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_81",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_87",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_92",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Car_97",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_01_4",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_10",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_11",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_12",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_13",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_134",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_137",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_14",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_15",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_16",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_17",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_171",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_178",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_18",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_181",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_19",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_2",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_20",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_207",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_21",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_210",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_22",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_23",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_24",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_25",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_26",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_27",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_28",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_29",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_3",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_30",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_31",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_32",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_33",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_34",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_35",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_36",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_37",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_38",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_39",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_4",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_40",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_47",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_5",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_50",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_6",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_7",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_8",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Garden_Chair_9",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_01_16",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_02_8",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_108",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_11",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_111",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_19",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_22",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Stop_Sign_7",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_01_4",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_02_26",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_116",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_119",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_12",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_122",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_19",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_22",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_29",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "Street_Sign_7",
+  "tests": [
+   [
+    37,
+    true,
+    -1,
+    37
+   ],
+   [
+    91,
+    true,
+    -1,
+    91
+   ]
+  ],
+  "raw_ok": false,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_01_5",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_02_7",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_13",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_22",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_25",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_28",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_35",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ },
+ {
+  "actor": "bin_38",
+  "tests": [
+   [
+    37,
+    true,
+    37,
+    37
+   ],
+   [
+    91,
+    true,
+    91,
+    91
+   ]
+  ],
+  "raw_ok": true,
+  "fixed_ok": true
+ }
+]

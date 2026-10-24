@@ -1,0 +1,11 @@
+{
+  "cases_sha256": "44c572db9dfacb1e3290a0625cf59eb7523f2928ed1f2e059a6a512d4517ba6c",
+  "split": "test",
+  "modes": [
+    "step",
+    "ray"
+  ],
+  "budget": 4,
+  "limit": null,
+  "rest": 1.6
+}

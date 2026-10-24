@@ -1,0 +1,34 @@
+{
+  "step": {
+    "attempts": 256,
+    "submissions": 221,
+    "failure_breakdown": {
+      "pass": 204,
+      "no action budget left": 16,
+      "search ended despite qualifying area": 19,
+      "rejected shutter": 17
+    },
+    "tolerance_regrade": {
+      "4/6": 142,
+      "5.5/8": 204,
+      "7/10": 214
+    },
+    "strict_anchor_success": 159
+  },
+  "ray": {
+    "attempts": 256,
+    "submissions": 238,
+    "failure_breakdown": {
+      "pass": 232,
+      "search ended despite qualifying area": 17,
+      "rejected shutter": 6,
+      "no action budget left": 1
+    },
+    "tolerance_regrade": {
+      "4/6": 221,
+      "5.5/8": 232,
+      "7/10": 234
+    },
+    "strict_anchor_success": 177
+  }
+}

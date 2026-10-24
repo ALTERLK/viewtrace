@@ -1,0 +1,60 @@
+{
+  "primary": {
+    "pairs": 256,
+    "step": 204,
+    "ray": 232
+  },
+  "by_start_offset": {
+    "near": {
+      "pairs": 128,
+      "step": 109,
+      "ray": 118
+    },
+    "wide": {
+      "pairs": 128,
+      "step": 95,
+      "ray": 114
+    }
+  },
+  "first_frame": {
+    "identical_jpegs": 0,
+    "identical_stencils": 142,
+    "response_pairs": {
+      "both_empty": 111,
+      "different_boxes": 130,
+      "equal_box": 13,
+      "one_empty": 2
+    },
+    "equal_valid_response_subset": {
+      "pairs": 124,
+      "step": 92,
+      "ray": 106
+    }
+  },
+  "cumulative_passes_by_decision": {
+    "step": [
+      6,
+      37,
+      124,
+      204
+    ],
+    "ray": [
+      5,
+      134,
+      191,
+      232
+    ]
+  },
+  "failure_when_other_passed": {
+    "step": {
+      "budget": 16,
+      "give_up": 3,
+      "off_centre": 10,
+      "too_small": 1
+    },
+    "ray": {
+      "budget": 1,
+      "give_up": 1
+    }
+  }
+}
