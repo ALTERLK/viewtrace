@@ -2,11 +2,11 @@
 
 A vision-language bot has up to four decisions to find and photograph an object in an Unreal Engine town. The bot can scan, aim or press the shutter. **The model never grades its own shot.**
 
-[One-page evaluation](docs/evaluation.pdf) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html) · [All 256 pairs](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
+[**Compare camera turns online**](https://alterlk.github.io/viewtrace/) · [One-page evaluation](docs/evaluation.pdf) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html) · [All 256 pairs](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
 
 ViewTrace combines a Python test harness, C++17 camera controls and an independent scoring layer in Microsoft AirSimNH on UE 4.27.2. Qwen3-VL-2B-Instruct predicts a box or an empty list from a screenshot and an object description. Turning through the angle to the predicted centre completed **232/256** tasks, compared with **204/256** for fixed 10° turns.
 
-[![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](docs/inspect.html)
+[![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](https://alterlk.github.io/viewtrace/)
 
 In `t066-0` both runs started with the same box prediction. A 26.6° yaw correction let the bot submit on decision two. The fixed controller reached an acceptable view but ran out of decisions before it submitted. Open the downloaded HTML locally to step through seven examples, including a case the fixed controller won. The inspector needs no network connection. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads only the JPEGs needed for each decision.
 
