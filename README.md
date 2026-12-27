@@ -10,7 +10,7 @@ Each pair starts from the same pose with the same model. Only the turning rule c
 
 [![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](https://alterlk.github.io/viewtrace/)
 
-[Start at the first decision](https://alterlk.github.io/viewtrace/#case=t066-0&decision=1). Both runs predict the same box. A 26.6° yaw correction lets one camera take the shot on its second move. The other spends its last move aiming. The [offline inspector](docs/inspect.html) includes seven examples, including one the fixed controller won.
+[Start at the first decision](https://alterlk.github.io/viewtrace/#case=t066-0&decision=1). Both runs predict the same box. A 26.6° yaw correction lets one camera take the shot on its second move. On the last move, the fixed controller still has a chance to shoot. The engine measures a horizontal offset of 4.97°. The predicted box puts it at 5.95°, outside the 5.5° limit. The controller [stops without taking a photo](docs/t066-0.md). The [offline inspector](docs/inspect.html) includes seven examples, including one the fixed controller won.
 
 The Python harness runs Qwen3-VL-2B-Instruct with C++17 camera controls in Microsoft AirSimNH on UE 4.27.2. Given a screenshot and an object description, the model returns a box or an empty list. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads the JPEGs for each decision on demand.
 
