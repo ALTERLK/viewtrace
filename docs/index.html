@@ -8,7 +8,27 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
     />
-    <title>ViewTrace · Camera evaluation</title>
+    <title>ViewTrace · Compare camera turns in Unreal Engine</title>
+    <meta
+      name="description"
+      content="Both cameras found the same car. Why did only one take the photo? Replay each turn and see how a vision-language model guides the camera in Unreal Engine."
+    />
+    <link rel="canonical" href="https://alterlk.github.io/viewtrace/" />
+    <meta property="og:title" content="ViewTrace · Compare camera turns in Unreal Engine" />
+    <meta
+      property="og:description"
+      content="Both cameras found the same car. Why did only one take the photo? Replay each turn and see how a vision-language model guides the camera in Unreal Engine."
+    />
+    <meta property="og:url" content="https://alterlk.github.io/viewtrace/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://alterlk.github.io/viewtrace/social-preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Two views of a parked car. The camera using fixed 10° turns ran out of moves. A 26.6° turn let the other take the photo on move two."
+    />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
     <style>
       :root {
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
@@ -1170,6 +1190,19 @@ kbd {
     font-size: 11.5px;
   }
 }
+@media (scripting: none) {
+  .v-selector,
+  .v-toolbar,
+  .v-grid,
+  .v-note,
+  .key-hint {
+    display: none;
+  }
+  .v-intro p {
+    max-width: 66ch;
+    margin-top: 1em;
+  }
+}
 
     </style>
   </head>
@@ -1223,7 +1256,14 @@ kbd {
       <div class="v-intro spread">
         <div>
           <div class="eyebrow" id="case-id">Paired replay</div>
-          <h1 id="target"></h1>
+          <h1 id="target"><noscript>Can the camera get the shot in four moves?</noscript></h1>
+          <noscript>
+            <p>
+              Two cameras start at the same position and use the same vision-language model.
+              One turns in 10° steps. The other turns toward the centre of the predicted box.
+            </p>
+            <p>Taking the photo costs a move. Enable JavaScript to replay each decision.</p>
+          </noscript>
         </div>
         <div class="v-selector row">
           <button id="prev" aria-label="Previous case">
@@ -1369,11 +1409,10 @@ kbd {
         </div>
       </div>
       <p id="announcement" role="status" class="sr-only"></p>
-      <noscript>Enable JavaScript to replay the saved camera decisions.</noscript>
     </main>
     <footer class="inner spread appfoot">
       <span>
-        <span id="caption"></span>
+        <span id="caption"><noscript>ViewTrace</noscript></span>
         ·
         <a
           href="https://github.com/ALTERLK/viewtrace/blob/main/docs/analysis.md"
