@@ -1,0 +1,1886 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ViewTrace · Camera evaluation</title>
+    <style>
+      :root {
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --sans:
+    Inter, "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 14px/1.52 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+a {
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+button,
+a,
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+button {
+  justify-content: center;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.37;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #4e96ec;
+  outline-offset: 3px;
+}
+button svg,
+.brand svg,
+.ico {
+  flex: none;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+pre {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.18;
+  text-wrap: balance;
+}
+strong,
+b {
+  font-weight: 620;
+}
+[hidden] {
+  display: none !important;
+}
+.spread {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mono,
+code,
+pre,
+.eyebrow {
+  font-family: var(--mono);
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.inner {
+  width: min(92%, 1240px);
+  margin-inline: auto;
+}
+.headrow {
+  border-bottom: 1px solid var(--line);
+}
+.headrow > .inner {
+  min-height: 66px;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 685;
+  letter-spacing: -0.045em;
+  gap: 10px;
+  line-height: 1.15;
+}
+.brand svg {
+  color: var(--accent);
+}
+.brand span {
+  font-size: 13px;
+  font-weight: 480;
+  color: var(--sub);
+  border-left: 1px solid var(--line);
+  padding: 2px 0 2px 17px;
+  margin-left: 8px;
+  letter-spacing: -0.012em;
+}
+.navend {
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 510;
+}
+.navend a {
+  color: var(--ink);
+}
+.quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px var(--mono);
+  color: var(--sub);
+}
+.dot {
+  height: 6px;
+  width: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: currentColor;
+}
+.appfoot {
+  padding: 17px 0 21px;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.appfoot button {
+  white-space: nowrap;
+}
+dialog {
+  padding: 0;
+  border: 1px solid #e0e3ea;
+  color: #17222f;
+  max-width: min(720px, 94vw);
+  width: 100%;
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 32px 104px #0004;
+  max-height: 88vh;
+}
+dialog::backdrop {
+  background: #0b121c88;
+  backdrop-filter: blur(5px);
+}
+dialog header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 26px;
+  border-bottom: 1px solid #e6e9ee;
+}
+dialog header h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+#close {
+  font-size: 26px;
+  color: #506070;
+  height: 32px;
+  width: 32px;
+  background: #eff2f5;
+  border-radius: 10px;
+}
+#modal-text {
+  padding: 22px 26px;
+  max-height: calc(88vh - 70px);
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.75;
+}
+#modal-text p {
+  margin-bottom: 12px;
+}
+#modal-text a {
+  color: #1855b2;
+}
+#modal-text pre {
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#modal-text code {
+  font-size: 13px;
+}
+
+@media (max-width: 910px) {
+  .inner {
+    width: 94%;
+  }
+}
+@media (max-width: 735px) {
+  .inner {
+    width: calc(100% - 32px);
+  }
+  .headrow > .inner {
+    min-height: 55px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  .brand span {
+    display: none;
+  }
+  .navend {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .quality {
+    font-size: 10px;
+  }
+  .appfoot {
+    align-items: flex-start;
+    font-size: 11px;
+  }
+  .appfoot span {
+    max-width: 65%;
+  }
+  #modal-text {
+    padding: 18px;
+  }
+  dialog header {
+    padding: 12px 18px;
+  }
+}
+@media (max-width: 380px) {
+  .railtitle {
+    font-size: 0;
+    gap: 0;
+  }
+  .navend .quality {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+body {
+  --bg: #081217;
+  --ink: #eef6f9;
+  --sub: #9bafb8;
+  --line: #23363d;
+  --accent: #65f0ce;
+  background: linear-gradient(135deg, #0b1a20, #071116 64%);
+}
+.inner {
+  max-width: 1280px;
+}
+.headrow {
+  background: #09171c;
+}
+.quality .dot {
+  color: var(--accent);
+}
+.v-intro {
+  padding: clamp(22px, 3.7vh, 38px) 0 24px;
+}
+.v-intro .eyebrow,
+.v-note .eyebrow {
+  color: var(--accent);
+}
+.v-intro h1 {
+  font-size: clamp(30px, 2.8vw, 40px);
+  letter-spacing: -0.052em;
+  margin-top: 7px;
+  font-weight: 575;
+}
+.v-selector {
+  gap: 7px;
+}
+.v-selector label {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.v-selector label svg {
+  position: absolute;
+  right: 13px;
+  pointer-events: none;
+}
+.v-selector select,
+.v-selector button {
+  background: #13242c;
+  border: 1px solid #30434c;
+  border-radius: 7px;
+  min-height: 40px;
+  font-size: 13px;
+  color: #d7e5ed;
+}
+.v-selector select {
+  appearance: none;
+  font-family: var(--mono);
+  padding: 8px 36px 8px 14px;
+  width: 278px;
+  text-overflow: ellipsis;
+}
+.v-selector button {
+  width: 39px;
+}
+.v-selector button:hover,
+.v-steps button:hover,
+#v-mask:hover {
+  background: #214049;
+  color: white;
+}
+.v-toolbar {
+  gap: 18px;
+  margin-bottom: 15px;
+}
+.v-steps,
+.v-steps .row {
+  gap: 6px;
+}
+.v-steps > span {
+  margin-right: 7px;
+  color: #b9cbd5;
+}
+.v-steps button,
+#v-mask {
+  color: #d2e2e6;
+  background: #112028;
+  border: 1px solid #33444d;
+  border-radius: 6px;
+  min-width: 33px;
+  padding: 6px 10px;
+  min-height: 34px;
+  font-size: 13px;
+  font-weight: 510;
+}
+.v-steps button[aria-pressed="true"] {
+  background: #84f0d5;
+  color: #0c2929;
+  border-color: transparent;
+  font-weight: 630;
+}
+#v-mask[aria-pressed="true"] {
+  color: #78ebcf;
+  border-color: #2d6159;
+  background: #12332f;
+}
+.v-labels {
+  margin-left: auto;
+  font-size: 12px;
+  gap: 16px;
+  color: #bfced6;
+}
+.v-labels i {
+  height: 10px;
+  width: 13px;
+  border: 2px solid #fc5;
+  border-radius: 2px;
+  display: block;
+}
+.v-labels label:nth-child(2) i {
+  background: #5ff6d2;
+  border: 1px solid #2b987a;
+  border-radius: 50%;
+  width: 10px;
+}
+.v-labels label:nth-child(3) i {
+  border: 1px dashed #fff;
+}
+.v-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.v-card {
+  background: #101f26;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #294049;
+  min-width: 0;
+}
+.v-head {
+  padding: 12px 18px;
+  gap: 6px;
+}
+.v-head h2 {
+  font-size: 16px;
+  font-weight: 570;
+  letter-spacing: -0.02em;
+}
+.v-badge {
+  font: 11px var(--mono);
+  background: #233841;
+  color: #c0dae4;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+.v-badge.fail {
+  background: #442d26;
+  color: #ffb88d;
+}
+.v-badge.accept {
+  background: #133e37;
+  color: #7aefcf;
+}
+.v-photo {
+  position: relative;
+  aspect-ratio: 768/448;
+  background: #071014;
+}
+.v-photo img,
+.v-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.v-clean .v-overlay {
+  display: none;
+}
+.v-tag,
+.v-time {
+  position: absolute;
+  bottom: 12px;
+  left: 13px;
+  color: white;
+  background: #061115dc;
+  border: 1px solid #ffffff21;
+  font: 11px var(--mono);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+.v-time {
+  left: auto;
+  right: 13px;
+}
+.v-stats {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr 0.95fr 1.42fr;
+  gap: 8px;
+  padding: 14px 18px 16px;
+}
+.v-stats small,
+.v-counters > span {
+  display: block;
+  font-size: 11.5px;
+  color: #a8c1cc;
+}
+.v-stats b {
+  display: block;
+  margin-top: 4px;
+  font: 13px var(--mono);
+}
+.v-note {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.v-note p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #dfedf1;
+  max-width: 800px;
+  margin-top: 7px;
+}
+.v-counters {
+  border-left: 1px solid #2b4049;
+  padding-left: 38px;
+  min-width: 300px;
+  display: grid;
+  align-content: start;
+}
+.v-counters .row {
+  gap: 15px;
+  color: #a8c2ce;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.v-counters b {
+  font-weight: 535;
+}
+.v-counters b:last-child {
+  color: var(--accent);
+}
+.v-counters button {
+  width: fit-content;
+  color: #abc1cc;
+  font-size: 12px;
+}
+.v-counters button:hover {
+  color: #fff;
+}
+@media (max-width: 1040px) {
+  .v-stats b {
+    font-size: 12px;
+  }
+  .v-head {
+    padding: 10px 14px;
+  }
+  .v-stats {
+    padding: 11px 13px;
+  }
+  .v-counters {
+    min-width: 245px;
+    padding-left: 24px;
+  }
+}
+@media (max-width: 735px) {
+  .v-intro {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 0 14px;
+  }
+  .v-intro h1 {
+    font-size: 28px;
+  }
+  .v-intro .eyebrow {
+    font-size: 10px;
+  }
+  .v-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .v-selector {
+    width: 100%;
+  }
+  .v-selector label {
+    flex: 1;
+    min-width: 0;
+  }
+  .v-selector select {
+    width: 100%;
+    font-size: 12px;
+  }
+  .v-selector button,
+  .v-selector select {
+    min-height: 36px;
+  }
+  .v-toolbar {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .v-steps .row,
+  .v-steps {
+    gap: 5px;
+  }
+  .v-steps > span {
+    display: none;
+  }
+  .v-steps button,
+  #v-mask {
+    font-size: 12px;
+    padding: 5px 8px;
+    min-width: 31px;
+  }
+  .v-head {
+    padding: 8px 12px;
+  }
+  .v-head h2 {
+    font-size: 14px;
+  }
+  .v-badge {
+    font-size: 10px;
+  }
+  .v-tag,
+  .v-time {
+    font-size: 10px;
+    left: 9px;
+    bottom: 9px;
+    padding: 4px 7px;
+  }
+  .v-time {
+    left: auto;
+    right: 9px;
+  }
+  .v-note {
+    display: block;
+    padding: 21px 0 16px;
+  }
+  .v-note p {
+    font-size: 14px;
+  }
+  .v-counters {
+    margin-top: 17px;
+    padding-top: 17px;
+    border: none;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  .v-counters .row {
+    font-size: 24px;
+  }
+}
+@media (max-width: 365px) {
+  .v-steps .row,
+  .v-steps {
+    gap: 3px;
+  }
+  .v-steps button,
+  #v-mask {
+    min-width: 28px;
+    padding: 5px;
+    font-size: 11px;
+  }
+}
+
+body {
+  background-attachment: fixed;
+}
+.brand,
+.navend a,
+.v-intro h1,
+.v-head h2 {
+  font-weight: 600;
+}
+.v-intro h1 {
+  letter-spacing: -0.042em;
+}
+.v-selector select {
+  width: 300px;
+}
+.v-labels label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 6px;
+  padding: 6px 0;
+}
+.v-labels input,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.v-labels label:has(input:focus-visible) {
+  outline: 2px solid #65f0ce;
+  outline-offset: 3px;
+}
+.v-labels label:has(input:not(:checked)) {
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+.v-labels.muted {
+  opacity: 0.68;
+}
+.v-labels label:hover {
+  color: white;
+}
+.hide-pred .pred,
+.hide-truth .truth,
+.hide-gate .gate {
+  display: none;
+}
+.gate {
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+}
+rect.gate {
+  stroke-dasharray: 6 4;
+  fill: #ffffff0d;
+}
+rect.shadow {
+  stroke: #0e1a2785;
+  stroke-width: 3;
+}
+.pred {
+  fill: #ffd15b12;
+  stroke: #ffcf59;
+  stroke-width: 3;
+}
+.truth {
+  fill: #5ff6d2;
+  stroke: #082f36;
+  stroke-width: 2;
+}
+.image-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffd15b;
+  padding: 1rem;
+  background: #071014;
+}
+.v-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+}
+.v-stats b {
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.evidence {
+  margin: 0 18px;
+  padding: 10px 0 13px;
+  border-top: 1px solid #243b44;
+  font-size: 12.5px;
+  color: #a9c1cb;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  min-width: 0;
+}
+.evidence details {
+  min-width: 0;
+}
+.evidence details[open],
+.explain {
+  flex-basis: 100%;
+}
+.explain {
+  color: #cfdee4;
+  margin-bottom: 6px;
+}
+.evidence summary {
+  color: #94d8cd;
+  width: fit-content;
+}
+.evidence summary:hover {
+  color: #c0fff3;
+}
+.evidence pre {
+  max-height: 24rem;
+  overflow: auto;
+  padding: 12px;
+  margin: 10px 0 4px;
+  border-radius: 7px;
+  background: #08161d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #deedec;
+  font-size: 12px;
+}
+.evidence pre:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.outcome {
+  font-size: 11px;
+  margin-left: auto;
+}
+.v-grid {
+  align-items: start;
+}
+.v-head {
+  min-height: 50px;
+}
+.v-badge {
+  text-align: right;
+}
+#method {
+  background: #102128;
+  border-color: #34505a;
+  color: #e5f0f0;
+}
+#method header {
+  border-color: #294049;
+}
+#close {
+  background: #243c47;
+  color: #dfedf1;
+}
+#modal-text a {
+  color: var(--accent);
+}
+#modal-text {
+  color: #d3e3e8;
+}
+.key-hint {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+kbd {
+  border: 1px solid #334a55;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+@media (max-width: 1160px) {
+  .outcome {
+    flex-basis: 100%;
+    margin: 5px 0 0;
+  }
+  .v-labels {
+    gap: 10px;
+  }
+}
+@media (max-width: 960px) {
+  .v-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .v-labels {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-self: start;
+    margin: 0;
+    gap: 20px;
+  }
+  .evidence {
+    margin: 0 13px;
+  }
+  .v-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-selector select {
+    width: 240px;
+  }
+}
+@media (max-width: 735px) {
+  .v-grid {
+    align-items: stretch;
+    grid-template-columns: 100%;
+    row-gap: 0;
+  }
+  .v-card {
+    display: contents;
+  }
+  .v-head,
+  .v-stats,
+  .evidence {
+    background: #101f26;
+    border: 1px solid #294049;
+  }
+  .v-head {
+    min-height: 40px;
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+  }
+  .v-photo {
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+  #ray .v-head {
+    margin-top: 12px;
+  }
+  .v-stats {
+    margin-top: 14px;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    border-radius: 10px 10px 0 0;
+    border-bottom: none;
+    align-content: start;
+  }
+  #step .v-stats {
+    grid-row: 5;
+  }
+  #ray .v-stats {
+    grid-row: 7;
+  }
+  .v-stats::before {
+    content: "Fixed 10°";
+    grid-column: 1/-1;
+    font-weight: 600;
+  }
+  #ray .v-stats::before {
+    content: "Projected turn";
+  }
+  .evidence {
+    padding: 10px 13px;
+    margin: 0;
+    border-radius: 0 0 10px 10px;
+  }
+  #step .evidence {
+    grid-row: 6;
+  }
+  #ray .evidence {
+    grid-row: 8;
+  }
+  .v-selector select {
+    width: 100%;
+  }
+  .v-toolbar {
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .v-labels {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .v-labels label {
+    gap: 4px;
+  }
+  .v-stats small {
+    font-size: 11px;
+  }
+  .key-hint {
+    display: none;
+  }
+  .appfoot span {
+    max-width: none;
+  }
+}
+@media (max-width: 395px) {
+  .v-steps button,
+  #v-mask {
+    padding: 5px 7px;
+    min-width: 28px;
+    font-size: 11px;
+  }
+  .v-steps,
+  .v-steps .row {
+    gap: 4px;
+  }
+  .v-labels {
+    font-size: 10.5px;
+  }
+  .v-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  #v-mask svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .v-labels {
+    font-size: 10px;
+  }
+  .v-steps button,
+  #v-mask {
+    padding: 4px 5px;
+    min-width: 26px;
+  }
+  .v-steps,
+  .v-steps .row {
+    gap: 3px;
+  }
+  .v-selector button {
+    flex-shrink: 0;
+  }
+  .v-intro .eyebrow {
+    letter-spacing: 0.045em;
+  }
+}
+
+#split {
+  gap: 6px;
+}
+#split svg {
+  flex: none;
+}
+#examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 8px;
+}
+#examples::before {
+  content: "Examples";
+  color: var(--sub);
+  font-size: 12px;
+  align-self: center;
+}
+#examples button {
+  font-size: 12px;
+  min-height: 30px;
+  color: #c4d9e2;
+  border-bottom: 1px solid #35545d;
+}
+#examples button:hover,
+#examples button[aria-current="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#split-view {
+  --border: #30444d;
+  background: #0f1f26;
+  border-color: var(--border);
+  color: #e8f7fd;
+  border-radius: 12px;
+  max-width: min(94vw, 1130px, max(540px, calc((100dvh - 185px) * 1.7143)));
+  max-height: 97dvh;
+}
+#split-view header {
+  padding: 10px 16px;
+  border-color: var(--border);
+}
+#split-title {
+  font-size: 16px;
+  font-weight: 580;
+}
+#split-close {
+  height: 34px;
+  width: 34px;
+  font-size: 23px;
+  border-radius: 6px;
+  color: #c7dbe1;
+}
+#split-close:hover,
+#centre:hover {
+  background: var(--border);
+}
+.split-labels,
+.split-foot {
+  padding: 12px 16px;
+  gap: 10px;
+  color: #b8d1dd;
+  font-size: 13px;
+}
+.split-labels span {
+  font: 12px/1.6 var(--mono);
+  color: #eff9fa;
+}
+.split-labels span:last-child {
+  color: #84f0d5;
+  text-align: right;
+}
+#blend {
+  position: relative;
+  aspect-ratio: 768/448;
+  overflow: hidden;
+}
+#captures .v-photo,
+#reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+#captures .v-photo:last-child {
+  clip-path: inset(0 0 0 var(--split));
+}
+#reveal {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.divider {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  border-left: 2px solid white;
+  box-shadow: 0 0 5px #0009;
+  transform: translateX(-1px);
+}
+.divider::after {
+  content: "↔";
+  position: absolute;
+  top: 89%;
+  left: -1px;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: white;
+  background: #0b1b23;
+  border: 1px solid white;
+  border-radius: 18px;
+}
+#blend:has(:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--accent);
+  pointer-events: none;
+}
+#centre {
+  color: #84f0d5;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+@media (max-width: 1040px) {
+  .v-toolbar {
+    gap: 8px;
+  }
+  .v-steps > span {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  #final span,
+  #split svg,
+  #examples::before {
+    display: none;
+  }
+  .split-labels,
+  .split-foot {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+  .split-labels span {
+    max-width: 45%;
+    text-wrap: balance;
+    font-size: 11px;
+  }
+  #examples {
+    gap: 4px 14px;
+  }
+  #examples button {
+    min-height: 34px;
+    font-size: 11.5px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <header class="headrow">
+      <div class="inner spread">
+        <div class="brand row">
+          <svg
+            viewBox="0 0 32 32"
+            width="31"
+            height="31"
+            fill="none"
+            aria-hidden="true"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.4"
+          >
+            <path d="M3 11V4h7m12 0h7v7m0 10v7h-7M10 28H3v-7" />
+            <circle cx="16" cy="16" r="6" />
+            <circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none" />
+          </svg>
+          ViewTrace
+          <span>Camera evaluation</span>
+        </div>
+        <nav class="row navend">
+          <span class="quality">
+            <span class="dot"></span>
+            AirSimNH · UE 4.27
+          </span>
+          <a href="https://github.com/ALTERLK/viewtrace" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg
+              width="14"
+              height="14"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 18 18 6M6 6h12v12" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="inner v-inner">
+      <div class="v-intro spread">
+        <div>
+          <div class="eyebrow" id="case-id">Paired replay</div>
+          <h1 id="target"></h1>
+        </div>
+        <div class="v-selector row">
+          <button id="prev" aria-label="Previous case">
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m14 6-6 6 6 6" />
+            </svg>
+          </button>
+          <label>
+            <select id="cases" aria-label="Recorded case"></select>
+            <svg
+              width="17"
+              height="17"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </label>
+          <button id="next" aria-label="Next case">
+            <svg
+              width="18"
+              height="18"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m10 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="v-toolbar spread">
+        <div class="row v-steps" role="group" aria-label="Decision">
+          <span>Decision</span>
+          <div id="steps" class="row"></div>
+          <button id="final" aria-label="Final frames">Final<span> frames</span></button>
+          <button id="split" aria-label="Compare these frames in split view" aria-haspopup="dialog">
+            <svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M7 4H2v12h5m6 0h5V4h-5M10 1v18" />
+            </svg>
+            Split
+          </button>
+        </div>
+        <div class="v-labels row" role="group" aria-label="Camera overlays">
+          <label>
+            <input type="checkbox" id="pred" checked />
+            <i></i>
+            Model box
+          </label>
+          <label>
+            <input type="checkbox" id="truth" checked />
+            <i></i>
+            Engine centre
+          </label>
+          <label>
+            <input type="checkbox" id="gate" checked />
+            <i></i>
+            Target window
+          </label>
+        </div>
+        <button id="v-mask" aria-pressed="true" title="Show or hide the selected overlays">
+          <svg
+            width="17"
+            height="17"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M12 8v8m-4-4h8" />
+          </svg>
+          Overlay
+        </button>
+      </div>
+      <div class="v-grid" id="shots">
+        <section id="step" class="v-card" aria-labelledby="step-heading"></section>
+        <section id="ray" class="v-card" aria-labelledby="ray-heading"></section>
+      </div>
+      <div class="v-note">
+        <div>
+          <div class="eyebrow">Case finding</div>
+          <p id="note"></p>
+          <div id="examples" role="group" aria-label="Jump to a recorded example by result"></div>
+        </div>
+        <div class="v-counters">
+          <span id="total"></span>
+          <div class="row">
+            <b id="fixed-result"></b>
+            <svg
+              width="23"
+              height="23"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <b id="ray-result"></b>
+          </div>
+          <button id="protocol">
+            Scoring method
+            <svg
+              width="14"
+              height="14"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a9 9 0 1 0 .001 0M12 11v5M12 8h.01" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <p id="announcement" role="status" class="sr-only"></p>
+      <noscript>Enable JavaScript to replay the saved camera decisions.</noscript>
+    </main>
+    <footer class="inner spread appfoot">
+      <span>
+        <span id="caption"></span>
+        ·
+        <a
+          href="https://github.com/ALTERLK/viewtrace/blob/main/docs/analysis.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Analysis
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" />
+          </svg>
+        </a>
+      </span>
+      <span class="key-hint">
+        <kbd>←</kbd>
+        <kbd>→</kbd>
+        Change decision
+      </span>
+    </footer>
+    <dialog id="split-view" aria-labelledby="split-title" aria-describedby="split-hint">
+      <header>
+        <h2 id="split-title">Frame comparison</h2>
+        <button id="split-close" aria-label="Close split view">×</button>
+      </header>
+      <div class="spread split-labels"><span id="fixed-label"></span><span id="projected-label"></span></div>
+      <div id="blend">
+        <div id="captures"></div>
+        <div class="divider" aria-hidden="true"></div>
+        <input type="range" id="reveal" aria-label="Fixed-turn share of image" min="0" max="100" value="50" autofocus />
+      </div>
+      <div class="spread split-foot">
+        <p id="split-hint">Drag the divider or use ← → to compare camera angles.</p>
+        <button id="centre">Centre</button>
+      </div>
+    </dialog>
+    <dialog id="method" aria-labelledby="how">
+      <header>
+        <h2 id="how">How a photo passes</h2>
+        <button aria-label="Close" id="close">
+          <svg
+            width="18"
+            height="18"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m6 6 12 12M6 18 18 6" />
+          </svg>
+        </button>
+      </header>
+      <div id="modal-text">
+        <p>
+          Both controllers start at the same camera pose. Each has four decisions to scan, aim and take a
+          photo. The same vision model predicts a box or an empty list. The fixed controller turns 10° on
+          each axis outside the window. Projection uses the ray through the predicted centre.
+        </p>
+        <p>
+          <strong>Yellow</strong>
+          marks the predicted box.
+          <strong>Mint dots</strong>
+          mark the centres of visible matching instances measured by the engine. The first instance in
+          the recorded list supplies the displayed area and errors. The engine evidence stays separate
+          from the model input.
+        </p>
+        <p>
+          The same instance must cover at least 360 pixels with its centre inside the dashed window of
+          ±5.5° yaw and ±8° pitch on two fresh frames. A controller that finishes early keeps its last
+          image on screen.
+        </p>
+        <p id="comparison"></p>
+        <a
+          href="https://github.com/ALTERLK/viewtrace/blob/main/PROTOCOL.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read the protocol
+          <svg
+            width="14"
+            height="14"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+    <template id="camera">
+      <div class="v-head spread">
+        <h2></h2>
+        <span class="v-badge"></span>
+      </div>
+      <div class="v-photo">
+        <img alt="" width="768" height="448" />
+        <svg viewBox="0 0 768 448" aria-hidden="true" class="v-overlay"></svg>
+        <span class="v-tag"></span>
+        <span class="v-time"></span>
+        <span class="image-error" hidden>
+          Camera frame unavailable. Open the complete offline inspector.
+        </span>
+      </div>
+      <div class="v-stats">
+        <div>
+          <small>Target area</small>
+          <b class="pixels"></b>
+        </div>
+        <div>
+          <small>Yaw error</small>
+          <b class="yaw"></b>
+        </div>
+        <div>
+          <small>Pitch error</small>
+          <b class="pitch"></b>
+        </div>
+        <div>
+          <small>Action</small>
+          <b class="action"></b>
+        </div>
+      </div>
+      <div class="evidence">
+        <p class="explain"></p>
+        <details>
+          <summary>Model response and engine evidence</summary>
+          <pre tabindex="0" role="region" aria-label="Recorded response and engine evidence"></pre>
+        </details>
+        <span class="outcome mono"></span>
+      </div>
+    </template>
+    <script id="evidence" type="application/json">
+      {"cases":[{"name":"Car","key":"t066-0","pair":{"step":{"id":"t066-0","mode":"step","anchor":"Car_38","category":"Car","regime":"near","steps":[{"frame":"0","jpeg_sha256":"986d6ded1711620741d578b2836dfccd3f4a1ecf9f75134ce61437fe85486235","mask_sha256":"9a44d4698049e5e28d2f4fc3c69955fdc300c4f7d12a504d5daff67d2f323baf","stamp":1798022739006435700,"label_stamp":1798022739013571800,"yaw":111.54527896263969,"pitch":-12.529111644802166,"raw":"```json\n[\n\t{\"bbox_2d\": [610, 275, 965, 522], \"label\": \"most prominent car\"}\n]\n```","box":[610,275,965,522],"action":{"kind":"aim","yaw":121.54527896263969,"pitch":-12.529111644802166},"observed":[{"actor_id":66,"verdict":"off_centre","pixels":21038,"yaw_error":26.9665,"pitch_error":6.1755,"bounds":[468,123,736,232]},{"actor_id":100,"verdict":"off_centre","pixels":691,"yaw_error":-25.2976,"pitch_error":11.1129,"bounds":[157,125,192,149]}],"captures":2,"model_ms":600.47,"capture_ms":186.96,"tokens":42},{"frame":"1","jpeg_sha256":"64758a89ff44eef095a2e5c16eb4938bdea5e1b7a69956cb194293621d1bc570","mask_sha256":"486c7c33ceed72101404c58d4c62cf64987deab24e16e331deeb7af42c700039","stamp":1798022739770878300,"label_stamp":1798022739778046400,"yaw":121.54528668111281,"pitch":-12.529113392783207,"raw":"```json\n[\n\t{\"bbox_2d\": [506, 275, 820, 505], \"label\": \"most prominent car\"}\n]\n```","box":[506,275,820,505],"action":{"kind":"aim","yaw":131.54528668111283,"pitch":-12.529113392783207},"observed":[{"actor_id":66,"verdict":"off_centre","pixels":17176,"yaw_error":16.3126,"pitch_error":6.6391,"bounds":[390,122,625,225]},{"actor_id":100,"verdict":"off_centre","pixels":941,"yaw_error":-35.3899,"pitch_error":10.9606,"bounds":[47,124,91,152]}],"captures":2,"model_ms":488.38,"capture_ms":139.7,"tokens":42},{"frame":"2","jpeg_sha256":"de8204dce0d568d2f2b801a38847f31c53667d23e42d0e32cbfcf15fc590a1d8","mask_sha256":"836a3c8f6607e20dee76e486e4456478d4abae608ec786178e6a1f9bf240435f","stamp":1798022740435244400,"label_stamp":1798022740442258800,"yaw":131.54530535665143,"pitch":-12.529113437108307,"raw":"```json\n[\n\t{\"bbox_2d\": [407, 275, 705, 498], \"label\": \"most prominent car\"}\n]\n```","box":[407,275,705,498],"action":{"kind":"aim","yaw":141.54530535665143,"pitch":-12.529113437108307},"observed":[{"actor_id":66,"verdict":"off_centre","pixels":15542,"yaw_error":5.6832,"pitch_error":6.8618,"bounds":[312,124,533,222]}],"captures":2,"model_ms":482.95,"capture_ms":151.21,"tokens":42},{"frame":"3","jpeg_sha256":"e084e34486b354b0e71d1f6dbfcba5bec40a55c70fb1091c167c76e2cdb68234","mask_sha256":"1a71f246b76a8d5de5972f72250a23b6b9f2029d3b7f8b5d33b9557bfacf43f9","stamp":1798022741111992000,"label_stamp":1798022741122768500,"yaw":141.5453157712715,"pitch":-12.52911349158026,"raw":"```json\n[\n\t{\"bbox_2d\": [295, 275, 585, 494], \"label\": \"most prominent car\"}\n]\n```","box":[295,275,585,494],"action":{"kind":"budget"},"observed":[{"actor_id":66,"verdict":"pass","pixels":15503,"yaw_error":-4.9691,"pitch_error":6.8826,"bounds":[230,124,451,222]}],"captures":2,"model_ms":496.62,"capture_ms":168.86,"tokens":42}],"outcome":"budget","elapsed_ms":2821.4},"ray":{"id":"t066-0","mode":"ray","anchor":"Car_38","category":"Car","regime":"near","steps":[{"frame":"0","jpeg_sha256":"26991a3d296b1bc030d2899766989daae3ad50868547a1d5fc0be66d04b461b4","mask_sha256":"9a44d4698049e5e28d2f4fc3c69955fdc300c4f7d12a504d5daff67d2f323baf","stamp":1798022741815107700,"label_stamp":1798022741823115900,"yaw":111.54527896263969,"pitch":-12.529111644802166,"raw":"```json\n[\n\t{\"bbox_2d\": [610, 275, 965, 522], \"label\": \"most prominent car\"}\n]\n```","box":[610,275,965,522],"action":{"kind":"aim","yaw":138.13701545151307,"pitch":-5.953600509598063},"observed":[{"actor_id":66,"verdict":"off_centre","pixels":21038,"yaw_error":26.9665,"pitch_error":6.1755,"bounds":[468,123,736,232]},{"actor_id":100,"verdict":"off_centre","pixels":691,"yaw_error":-25.2976,"pitch_error":11.1129,"bounds":[157,125,192,149]}],"captures":2,"model_ms":495.38,"capture_ms":174.54,"tokens":42},{"frame":"1","jpeg_sha256":"54062bc450d4d9265cacc2b5a960ae677479a94b0cd2cc820034dcf56910d06a","mask_sha256":"21d069a79118388e6bf1fdfbc5bed824152db17c9889b3319e02a49e3a490fa7","stamp":1798022742531960200,"label_stamp":1798022742542387200,"yaw":138.13700001345575,"pitch":-5.9536133456954845,"raw":"```json\n[\n\t{\"bbox_2d\": [340, 391, 628, 620], \"label\": \"most prominent car\"}\n]\n```","box":[340,391,628,620],"action":{"kind":"shutter"},"observed":[{"actor_id":66,"verdict":"pass","pixels":15027,"yaw_error":-1.3199,"pitch_error":0.2599,"bounds":[260,176,478,272]}],"captures":2,"model_ms":446.17,"capture_ms":190.97,"tokens":42,"confirmation":{"frame":"confirm","jpeg_sha256":"2a297123c36b85ebe874beafc5359759dc24c18737d19674823c31583294b8a8","mask_sha256":"21d069a79118388e6bf1fdfbc5bed824152db17c9889b3319e02a49e3a490fa7","stamp":1798022743134870100,"label_stamp":1798022743147080500,"yaw":138.13700001345575,"pitch":-5.9536133456954845,"observed":[{"actor_id":66,"verdict":"pass","pixels":15027,"yaw_error":-1.3199,"pitch_error":0.2599,"bounds":[260,176,478,272]}]}}],"outcome":"pass","elapsed_ms":1544.25}},"note":"Both bots started with the same predicted box. A 26.6\u00b0 yaw correction led to a valid shot on decision two. The fixed controller reached the window but never pressed the shutter."},{"name":"Stop sign","key":"t154-2","pair":{"step":{"id":"t154-2","mode":"step","anchor":"Stop_Sign_02_8","category":"Stop_Sign","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"b95d80ace1ea74a8fd571083327d65a09fe07e16754a5b876918b9359a1e72c7","mask_sha256":"5a0eff8587c7d7ea18ecb2599293f5b36975730ee5a8abc3650cfa6d3742d1d3","stamp":1798022597506903000,"label_stamp":1798022597512833900,"yaw":-82.42379260212404,"pitch":2.3458966161091706,"raw":"[]","box":null,"action":{"kind":"search","yaw":-20.4238,"pitch":2.3459},"observed":[],"captures":2,"model_ms":264.79,"capture_ms":112.82,"tokens":2},{"frame":"1","jpeg_sha256":"57c94319dfba2a95cc093682c63ed1c27694340c4fa9d6b2662e24c3bb222d2e","mask_sha256":"efd107dfde76392d1b21f0328ac4964b7c3867b6ee255321ab576ab11847bbd4","stamp":1798022597883631400,"label_stamp":1798022597889830800,"yaw":-20.423797600614048,"pitch":2.345896665086171,"raw":"```json\n[\n\t{\"bbox_2d\": [634, 475, 688, 565], \"label\": \"most prominent stop sign\"}\n]\n```","box":[634,475,688,565],"action":{"kind":"aim","yaw":-10.423797600614048,"pitch":2.345896665086171},"observed":[{"actor_id":154,"verdict":"off_centre","pixels":1577,"yaw_error":15.4427,"pitch_error":-1.376,"bounds":[484,213,528,255]},{"actor_id":158,"verdict":"off_centre","pixels":831,"yaw_error":-9.103,"pitch_error":-3.3374,"bounds":[303,204,321,339]}],"captures":2,"model_ms":425.05,"capture_ms":88.91,"tokens":43},{"frame":"2","jpeg_sha256":"eeaf8f4aa5f739876594a5d981215d79d5439fbe91d9bdcbcfa9a186d90fba63","mask_sha256":"beb7bf78e08692a999411adbfcea2dac02e50cec26702e4576b455697db57f43","stamp":1798022598425216400,"label_stamp":1798022598432415800,"yaw":-10.423829239011638,"pitch":2.345889664295035,"raw":"```json\n[\n\t{\"bbox_2d\": [530, 477, 594, 579], \"label\": \"most prominent stop sign\"}\n]\n```","box":[530,477,594,579],"action":{"kind":"aim","yaw":-0.4238292390116385,"pitch":2.345889664295035},"observed":[{"actor_id":154,"verdict":"pass","pixels":1452,"yaw_error":5.4313,"pitch_error":-1.4265,"bounds":[405,214,446,255]},{"actor_id":158,"verdict":"off_centre","pixels":957,"yaw_error":-19.1269,"pitch_error":-3.1365,"bounds":[219,202,240,343]}],"captures":2,"model_ms":574.6,"capture_ms":91.41,"tokens":43},{"frame":"3","jpeg_sha256":"c2ab007c5c944b48929022b85ed2239cf4913bc553ba9ccc0ebf0a5f91155742","mask_sha256":"a5f11f5a02fd132384d3e6a1b826ede130861be540284d6b217ec1c5a7b8bc9d","stamp":1798022599133431700,"label_stamp":1798022599139839200,"yaw":-0.42382815157172454,"pitch":2.3458828889748307,"raw":"```json\n[\n\t{\"bbox_2d\": [425, 481, 484, 575], \"label\": \"most prominent stop sign\"}\n]\n```","box":[425,481,484,575],"action":{"kind":"shutter"},"observed":[{"actor_id":154,"verdict":"pass","pixels":1410,"yaw_error":-4.5946,"pitch_error":-1.4265,"bounds":[328,214,368,255]},{"actor_id":158,"verdict":"off_centre","pixels":1203,"yaw_error":-29.1336,"pitch_error":-3.1806,"bounds":[125,199,149,351]},{"actor_id":159,"verdict":"too_small","pixels":43,"yaw_error":38.8425,"pitch_error":-3.6704,"bounds":[738,245,741,258]}],"captures":2,"model_ms":513.35,"capture_ms":109.82,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"4c67f80c98d819df956e965868590465073d3fa376e43432de84a52ef61304dd","mask_sha256":"a5f11f5a02fd132384d3e6a1b826ede130861be540284d6b217ec1c5a7b8bc9d","stamp":1798022599723451400,"label_stamp":1798022599730653200,"yaw":-0.42382815157172454,"pitch":2.3458828889748307,"observed":[{"actor_id":154,"verdict":"pass","pixels":1410,"yaw_error":-4.5946,"pitch_error":-1.4265,"bounds":[328,214,368,255]},{"actor_id":158,"verdict":"off_centre","pixels":1203,"yaw_error":-29.1336,"pitch_error":-3.1806,"bounds":[125,199,149,351]},{"actor_id":159,"verdict":"too_small","pixels":43,"yaw_error":38.8425,"pitch_error":-3.6704,"bounds":[738,245,741,258]}]}}],"outcome":"pass","elapsed_ms":2364.41},"ray":{"id":"t154-2","mode":"ray","anchor":"Stop_Sign_02_8","category":"Stop_Sign","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"eb84c717c8321f84ec1c0838021e85b3b276c801716fff2c0f90923040d7897b","mask_sha256":"5f2b9267326e42cd4067c470903353e4dac684d4223f15ed1c66da1dd85746fc","stamp":1798022599885656200,"label_stamp":1798022599892042800,"yaw":-82.42379260212404,"pitch":2.3458966161091706,"raw":"[]","box":null,"action":{"kind":"search","yaw":-20.4238,"pitch":2.3459},"observed":[],"captures":2,"model_ms":233.86,"capture_ms":119.14,"tokens":2},{"frame":"1","jpeg_sha256":"11b3e81241a8ee7279c48c6f98623b904fe0925d19b13f244b00055228974372","mask_sha256":"efd107dfde76392d1b21f0328ac4964b7c3867b6ee255321ab576ab11847bbd4","stamp":1798022600305229600,"label_stamp":1798022600311962800,"yaw":-20.423797600614048,"pitch":2.345896665086171,"raw":"```json\n[\n\t{\"bbox_2d\": [632, 477, 688, 567], \"label\": \"most prominent stop sign\"}\n]\n```","box":[632,477,688,567],"action":{"kind":"aim","yaw":-4.879844721437712,"pitch":1.028698922343348},"observed":[{"actor_id":154,"verdict":"off_centre","pixels":1577,"yaw_error":15.4427,"pitch_error":-1.376,"bounds":[484,213,528,255]},{"actor_id":158,"verdict":"off_centre","pixels":831,"yaw_error":-9.103,"pitch_error":-3.3374,"bounds":[303,204,321,339]}],"captures":2,"model_ms":508.18,"capture_ms":160.79,"tokens":43},{"frame":"2","jpeg_sha256":"ff936258aecec113c00be6e41bc39e1ab58b49907d761eda50e67c4adbb2915a","mask_sha256":"908e865459bd44d5dde36c645e2966da75858616edf110637467c14adfa6c252","stamp":1798022600935053200,"label_stamp":1798022600946004900,"yaw":-4.879852786472746,"pitch":1.0287015567037971,"raw":"```json\n[\n\t{\"bbox_2d\": [472, 458, 525, 555], \"label\": \"most prominent stop sign\"}\n]\n```","box":[472,458,525,555],"action":{"kind":"shutter"},"observed":[{"actor_id":154,"verdict":"pass","pixels":1422,"yaw_error":-0.1133,"pitch_error":-0.0807,"bounds":[362,204,403,244]},{"actor_id":158,"verdict":"off_centre","pixels":1061,"yaw_error":-24.6525,"pitch_error":-1.7645,"bounds":[169,191,191,336]}],"captures":2,"model_ms":539.18,"capture_ms":101.69,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"5174e82012698791bc811c8d7bc6b1a5cff2eca19777605b94aefa736350b190","mask_sha256":"908e865459bd44d5dde36c645e2966da75858616edf110637467c14adfa6c252","stamp":1798022601558946900,"label_stamp":1798022601566167400,"yaw":-4.879852786472746,"pitch":1.0287015567037971,"observed":[{"actor_id":154,"verdict":"pass","pixels":1422,"yaw_error":-0.1133,"pitch_error":-0.0807,"bounds":[362,204,403,244]},{"actor_id":158,"verdict":"off_centre","pixels":1061,"yaw_error":-24.6525,"pitch_error":-1.7645,"bounds":[169,191,191,336]}]}}],"outcome":"pass","elapsed_ms":1818.24}},"note":"Both bots found the sign after a 62\u00b0 sweep. The projected turn took one fewer decision and left the sign within 0.2\u00b0 of the centre on both axes."},{"name":"Car","key":"t047-3","pair":{"ray":{"id":"t047-3","mode":"ray","anchor":"Car_139","category":"Car","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"5b507dae67992df00dfc1c0bcdf17d33c0ec720df34931bc746792297b09ea3b","mask_sha256":"2aec954d6b45389446b64725d51d38ed91caea2be123a2a6f3abee01ef1bde3c","stamp":1798022732518597100,"label_stamp":1798022732525946200,"yaw":-43.5855112150496,"pitch":-9.355194061768158,"raw":"[]","box":null,"action":{"kind":"search","yaw":18.414499999999997,"pitch":-9.3552},"observed":[{"actor_id":59,"verdict":"too_small","pixels":13,"yaw_error":-5.4461,"pitch_error":6.7678,"bounds":[309,161,366,178]}],"captures":2,"model_ms":352.01,"capture_ms":159.62,"tokens":2},{"frame":"1","jpeg_sha256":"3734d2e06f93c1374bcbd2d481ac3f6b7eec82505f6cb0b3a73da8265dc5af8f","mask_sha256":"2623a181522d0f1547223dd38f2f021a1c8497a8d3db65d1fe3455497446c8d2","stamp":1798022733049059800,"label_stamp":1798022733055746600,"yaw":18.414503296497493,"pitch":-9.355194085336828,"raw":"[]","box":null,"action":{"kind":"search","yaw":-105.5855,"pitch":-9.3552},"observed":[{"actor_id":83,"verdict":"too_small","pixels":1,"yaw_error":-30.9118,"pitch_error":6.6498,"bounds":[119,172,119,172]}],"captures":2,"model_ms":226.74,"capture_ms":146.29,"tokens":2},{"frame":"2","jpeg_sha256":"4d8b0218cdcd6a403f54c2dbd217d373dbf54de1eeccb1fa0ec62f801e835ca5","mask_sha256":"98940c8e719f6774661c524d0899f504ede7bead1ecf7efa93e5dff8aac353ae","stamp":1798022733458500000,"label_stamp":1798022733469765700,"yaw":-105.58551248955487,"pitch":-9.355194424773188,"raw":"```json\n[\n\t{\"bbox_2d\": [435, 315, 704, 494], \"label\": \"most prominent car\"}\n]\n```","box":[435,315,704,494],"action":{"kind":"aim","yaw":-98.71244778954825,"pitch":-3.7957853135453643},"observed":[{"actor_id":47,"verdict":"pass","pixels":4887,"yaw_error":4.9496,"pitch_error":5.4292,"bounds":[327,147,537,225]}],"captures":2,"model_ms":566.84,"capture_ms":156.7,"tokens":42},{"frame":"3","jpeg_sha256":"e4d939c077f46eaabf333d3982798b6c50a0960d60e2576fb364d4b806276c9d","mask_sha256":"07d5ce28c30033a6aaac3e0fd3eac4ce121adcb5f5cf80ab03e2ace3e7922712","stamp":1798022734168879100,"label_stamp":1798022734176850400,"yaw":-98.71246876370157,"pitch":-3.795776849390276,"raw":"```json\n[\n\t{\"bbox_2d\": [358, 425, 625, 585], \"label\": \"most prominent car\"}\n]\n```","box":[358,425,625,585],"action":{"kind":"shutter"},"observed":[{"actor_id":47,"verdict":"pass","pixels":4757,"yaw_error":-2.4173,"pitch_error":-0.122,"bounds":[272,193,480,266]}],"captures":2,"model_ms":478.81,"capture_ms":103.88,"tokens":42,"confirmation":{"frame":"confirm","jpeg_sha256":"0ca436e6d4a30ead3d3f8511bbd337ee6e6cc9da99a9a407d7b7a751e89dfc94","mask_sha256":"c2695a6a17e942cfff37e1dfed61601afd4e20db4198d2ed2399537674f24b63","stamp":1798022734748868500,"label_stamp":1798022734755425700,"yaw":-98.71246876370157,"pitch":-3.795776849390276,"observed":[{"actor_id":47,"verdict":"pass","pixels":4757,"yaw_error":-2.4173,"pitch_error":-0.122,"bounds":[272,193,480,266]}]}}],"outcome":"pass","elapsed_ms":2414.23},"step":{"id":"t047-3","mode":"step","anchor":"Car_139","category":"Car","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"c0e0c152d9b1834273648ab361f60d469004bfe367b72707540feb089840a544","mask_sha256":"3f66adbbe71369459d03c5a9f3576a91d05c7ca0783c11944adbd830458f53d9","stamp":1798022734875341500,"label_stamp":1798022734882081800,"yaw":-43.5855112150496,"pitch":-9.355194061768158,"raw":"[]","box":null,"action":{"kind":"search","yaw":18.414499999999997,"pitch":-9.3552},"observed":[{"actor_id":59,"verdict":"too_small","pixels":7,"yaw_error":-6.2839,"pitch_error":6.5949,"bounds":[305,165,349,177]}],"captures":2,"model_ms":237.77,"capture_ms":97.4,"tokens":2},{"frame":"1","jpeg_sha256":"1c354a8b54f5d191dd3e2c1c665ea5e49e0af55d1dfb485fc3026b29630e335b","mask_sha256":"706f25622f4e40dc201c5fed380106d5eccfcb1c9ba93b5c54295a8ce2d6870d","stamp":1798022735301361700,"label_stamp":1798022735312220600,"yaw":18.414503296497493,"pitch":-9.355194085336828,"raw":"[]","box":null,"action":{"kind":"search","yaw":-105.5855,"pitch":-9.3552},"observed":[{"actor_id":83,"verdict":"too_small","pixels":1,"yaw_error":-33.8698,"pitch_error":6.1374,"bounds":[87,176,87,176]}],"captures":2,"model_ms":270.4,"capture_ms":166.96,"tokens":2},{"frame":"2","jpeg_sha256":"7c4af69f088cb879fadc5afb5032f2e8b4bb815b365ac38c221e20b4faf096d3","mask_sha256":"4507bef21f53f802ec0da61d5d4f9503bfeb4707df57f2c30297af47d33a4d0b","stamp":1798022735713464200,"label_stamp":1798022735723091200,"yaw":-105.58551248955487,"pitch":-9.355194424773188,"raw":"```json\n[\n\t{\"bbox_2d\": [418, 308, 699, 494], \"label\": \"most prominent car\"}\n]\n```","box":[418,308,699,494],"action":{"kind":"aim","yaw":-95.58551248955487,"pitch":-9.355194424773188},"observed":[{"actor_id":47,"verdict":"pass","pixels":4887,"yaw_error":4.9496,"pitch_error":5.4292,"bounds":[327,147,537,225]}],"captures":2,"model_ms":607.49,"capture_ms":103.76,"tokens":42},{"frame":"3","jpeg_sha256":"c1c1a2766d8d9268005a9a675004b47269e149d29aff97ea4c99e03641cc362e","mask_sha256":"0e870b5d15f729316054a552d2ea8b02e65aec8a30b93e2e9499804cbedd7291","stamp":1798022736504013300,"label_stamp":1798022736512148200,"yaw":-95.58551090635328,"pitch":-9.355194237583484,"raw":"```json\n[\n\t{\"bbox_2d\": [325, 325, 598, 495], \"label\": \"most prominent car\"}\n]\n```","box":[325,325,598,495],"action":{"kind":"shutter"},"observed":[{"actor_id":47,"verdict":"off_centre","pixels":4890,"yaw_error":-5.5637,"pitch_error":5.475,"bounds":[245,149,455,224]}],"captures":2,"model_ms":565.34,"capture_ms":149.87,"tokens":42,"confirmation":{"frame":"confirm","jpeg_sha256":"1cfea20ac0cb88609c5cc8dc8f4de316428f1c903a5dd8ea5e7045f517192a23","mask_sha256":"d2b39c3354877798d82c78a42009c200cb45a54cca84627fa68b0175c4bcdfaa","stamp":1798022737170268800,"label_stamp":1798022737179676500,"yaw":-95.58551090635328,"pitch":-9.355194237583484,"observed":[{"actor_id":47,"verdict":"off_centre","pixels":4890,"yaw_error":-5.5637,"pitch_error":5.475,"bounds":[245,149,455,224]}]}}],"outcome":"off_centre","elapsed_ms":2435.65}},"note":"The fence obscures part of the car. The fixed controller submitted at a horizontal error of 5.56\u00b0, just outside the 5.5\u00b0 limit. The projected turn passed."},{"name":"Basketball hoop","key":"t006-3","pair":{"step":{"id":"t006-3","mode":"step","anchor":"Basketball_Hoop_9","category":"Basketball_Hoop","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"76cfc91bc89a1cc1a3b61673b5593ca375e581910444a2ae4404d82af178c137","mask_sha256":"5eabffb58529c08afb1988a54dddf6b22c79888a9be06a050c352a7d01e7860f","stamp":1798022786301406000,"label_stamp":1798022786312351500,"yaw":-96.85851812620284,"pitch":8.454797228526477,"raw":"[]","box":null,"action":{"kind":"search","yaw":-34.85850000000001,"pitch":8.4548},"observed":[],"captures":2,"model_ms":268.94,"capture_ms":146.95,"tokens":2},{"frame":"1","jpeg_sha256":"3b8af9d5c5dfde09130bc8e541ed8f0b1a0f2f99465f160cf5e362683d4ad976","mask_sha256":"2783fe3fdd993bfa0ee0349eba683e2c52750938c4f64962931b9eb8683d07c4","stamp":1798022786756314700,"label_stamp":1798022786768101800,"yaw":-34.85852001820892,"pitch":8.454796718260642,"raw":"[]","box":null,"action":{"kind":"search","yaw":-158.8585,"pitch":8.4548},"observed":[],"captures":2,"model_ms":253.9,"capture_ms":156.21,"tokens":2},{"frame":"2","jpeg_sha256":"bcf111711309b94fa5b498f70b29f8d7ebc89c4a75f53b26a10df1389a0c7e0c","mask_sha256":"e07dc0d90dc24e0fbfe342708e317cb7ce127513440a018dfa0ee789d6edc385","stamp":1798022787285456200,"label_stamp":1798022787293281200,"yaw":-158.85850598299035,"pitch":8.454795224871836,"raw":"```json\n[\n\t{\"bbox_2d\": [400, 458, 534, 558], \"label\": \"most prominent basketball hoop\"}\n]\n```","box":[400,458,534,558],"action":{"kind":"shutter"},"observed":[{"actor_id":6,"verdict":"off_centre","pixels":614,"yaw_error":-6.0026,"pitch_error":-0.0006,"bounds":[319,203,362,246]}],"captures":2,"model_ms":551.63,"capture_ms":228.82,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"f14ab8f02fd4cfd3a7b1dbd164a40f6294716b809873e9150acf1c7209ffbc60","mask_sha256":"19f34787f9073c0f08a5ecf1599ced4db25984bac76384cede3be925be914b79","stamp":1798022787938630700,"label_stamp":1798022787946677100,"yaw":-158.85850598299035,"pitch":8.454795224871836,"observed":[{"actor_id":6,"verdict":"off_centre","pixels":614,"yaw_error":-6.0026,"pitch_error":-0.0006,"bounds":[319,203,362,246]}]}}],"outcome":"off_centre","elapsed_ms":1822.93},"ray":{"id":"t006-3","mode":"ray","anchor":"Basketball_Hoop_9","category":"Basketball_Hoop","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"a09c0ea428c7422b2b2ac8cdd1be2c7d024bbba92dc845c3ed27a2514982f38c","mask_sha256":"5abcfed18c59f9c061545c6fe925332204ed95d87ed199d0ca6ba67fadd9fcb7","stamp":1798022788181582700,"label_stamp":1798022788193697300,"yaw":-96.85851812620284,"pitch":8.454797228526477,"raw":"[]","box":null,"action":{"kind":"search","yaw":-34.85850000000001,"pitch":8.4548},"observed":[],"captures":2,"model_ms":242.64,"capture_ms":203.87,"tokens":2},{"frame":"1","jpeg_sha256":"4d5155888f0993a3057b641efc85bc60d01859afd1cb34737b4a38c6bb2dda2a","mask_sha256":"2295851bafca9c92392b06f88fd438f32cc63b98f950028f7adbc4939520bcde","stamp":1798022788545988600,"label_stamp":1798022788556648200,"yaw":-34.85852001820892,"pitch":8.454796718260642,"raw":"[]","box":null,"action":{"kind":"search","yaw":-158.8585,"pitch":8.4548},"observed":[],"captures":2,"model_ms":291.82,"capture_ms":90.13,"tokens":2},{"frame":"2","jpeg_sha256":"27a9d66deb9557b7758e88a5ef8f1a5f8f832ebf11178c758c1b1751e5d63edd","mask_sha256":"ef3128af51d5f8f218cdd7883be9a3be7c2ee73eee998aac9b47858e219050fe","stamp":1798022789041132000,"label_stamp":1798022789052450200,"yaw":-158.85850598299035,"pitch":8.454795224871836,"raw":"```json\n[\n\t{\"bbox_2d\": [405, 458, 525, 558], \"label\": \"most prominent basketball hoop\"}\n]\n```","box":[405,458,525,558],"action":{"kind":"shutter"},"observed":[{"actor_id":6,"verdict":"off_centre","pixels":614,"yaw_error":-6.0026,"pitch_error":-0.0006,"bounds":[319,203,362,246]}],"captures":2,"model_ms":496.24,"capture_ms":171.49,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"ee525e5c6d1ac76b3f2bd9bee867071d1fe598bc6a60c58b3db6d73733254523","mask_sha256":"1741674506f807b2799164101d6a9341a8722d2e069fdd041200a9581c68543e","stamp":1798022789659395100,"label_stamp":1798022789670781100,"yaw":-158.85850598299035,"pitch":8.454795224871836,"observed":[{"actor_id":6,"verdict":"off_centre","pixels":614,"yaw_error":-6.0026,"pitch_error":-0.0006,"bounds":[319,203,362,246]}]}}],"outcome":"off_centre","elapsed_ms":1714.04}},"note":"Both bots submitted a photo. The predicted box centre was inside the window, but the hoop\u2019s visible pixels had a centroid 6.0\u00b0 to the left."},{"name":"Car","key":"t083-3","pair":{"ray":{"id":"t083-3","mode":"ray","anchor":"Car_54","category":"Car","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"c69fd4ceb35189e987fd146d73e5e9dbf309822f4a766dcfa0488f3e335381a1","mask_sha256":"67fbb07ef19a7ede61f99b6fd4351c85e4a9b5d197de6ce793062636917bcdfa","stamp":1798022905817663000,"label_stamp":1798022905824647800,"yaw":63.198610367053035,"pitch":-1.8345032264128787,"raw":"[]","box":null,"action":{"kind":"search","yaw":125.1986,"pitch":-1.8345},"observed":[{"actor_id":63,"verdict":"too_small","pixels":132,"yaw_error":32.0508,"pitch_error":1.3302,"bounds":[651,209,670,219]},{"actor_id":34,"verdict":"too_small","pixels":67,"yaw_error":33.8297,"pitch_error":1.4003,"bounds":[674,209,685,216]},{"actor_id":65,"verdict":"too_small","pixels":2,"yaw_error":32.7374,"pitch_error":1.6857,"bounds":[667,210,668,211]}],"captures":2,"model_ms":285.5,"capture_ms":215.71,"tokens":2},{"frame":"1","jpeg_sha256":"c61c7ccdb0c506474f471d6beaaf0621560ac6a1bccc9d9fa80f10f898ce12ad","mask_sha256":"1961807e41492ed6e9d09f529d5c6ef287b67eecd49001f7f9a2aef8054e1e10","stamp":1798022906288792100,"label_stamp":1798022906295620400,"yaw":125.1985935902533,"pitch":-1.8345032621327122,"raw":"```json\n[\n\t{\"bbox_2d\": [338, 467, 392, 515], \"label\": \"most prominent car\"}\n]\n```","box":[338,467,392,515],"action":{"kind":"aim","yaw":111.98712079286366,"pitch":-1.2768490050874914},"observed":[{"actor_id":98,"verdict":"off_centre","pixels":567,"yaw_error":-12.7218,"pitch_error":0.6616,"bounds":[265,209,302,228]},{"actor_id":63,"verdict":"too_small","pixels":129,"yaw_error":-29.9679,"pitch_error":1.3184,"bounds":[120,209,139,219]},{"actor_id":34,"verdict":"too_small","pixels":57,"yaw_error":-28.185,"pitch_error":1.4185,"bounds":[142,210,152,215]},{"actor_id":65,"verdict":"too_small","pixels":2,"yaw_error":-29.3105,"pitch_error":1.6857,"bounds":[135,210,136,211]}],"captures":2,"model_ms":512.79,"capture_ms":157.61,"tokens":42},{"frame":"2","jpeg_sha256":"ccc8631e745a7d2597577694ef2d09d270ca5a5184d3ad7113eed69fe8bc0fbb","mask_sha256":"dacf52fd94a05b9bf605bfd2c474958cb48a387615baca062d44f1e4e8fb2029","stamp":1798022907003763100,"label_stamp":1798022907011805800,"yaw":111.98710660740626,"pitch":-1.2768553638041962,"raw":"```json\n[]\n```","box":null,"action":{"kind":"search","yaw":1.198599999999999,"pitch":-1.8345},"observed":[{"actor_id":98,"verdict":"pass","pixels":521,"yaw_error":0.5207,"pitch_error":0.1276,"bounds":[369,214,405,231]},{"actor_id":63,"verdict":"too_small","pixels":87,"yaw_error":-16.7567,"pitch_error":0.8207,"bounds":[243,214,258,222]},{"actor_id":34,"verdict":"too_small","pixels":41,"yaw_error":-14.9899,"pitch_error":0.9411,"bounds":[261,214,269,219]},{"actor_id":49,"verdict":"too_small","pixels":2,"yaw_error":6.0733,"pitch_error":0.7782,"bounds":[429,217,432,218]}],"captures":2,"model_ms":255.8,"capture_ms":174.05,"tokens":6},{"frame":"3","jpeg_sha256":"b253a0ee9a35be21d6b8b3e3a45f2e39797da3dc699e198091f12e46ca8f97a5","mask_sha256":"fe1311fd7b1bed48b0576b3b2daa8a7ecd6f23d235628422bc9f6be0598cd59a","stamp":1798022907449336200,"label_stamp":1798022907457731000,"yaw":1.1985999743310964,"pitch":-1.8345032228261675,"raw":"```json\n[\n\t{\"bbox_2d\": [302, 467, 450, 645], \"label\": \"most prominent car\"}\n]\n```","box":[302,467,450,645],"action":{"kind":"budget"},"observed":[{"actor_id":83,"verdict":"off_centre","pixels":6736,"yaw_error":-11.9903,"pitch_error":-3.0683,"bounds":[234,208,341,283]}],"captures":2,"model_ms":580.43,"capture_ms":160.37,"tokens":42}],"outcome":"budget","elapsed_ms":2465.87},"step":{"id":"t083-3","mode":"step","anchor":"Car_54","category":"Car","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"27d8532533754dc692895971b34985c717feb09cf670286ea0cbf8986e937f18","mask_sha256":"67fbb07ef19a7ede61f99b6fd4351c85e4a9b5d197de6ce793062636917bcdfa","stamp":1798022908207618400,"label_stamp":1798022908214838900,"yaw":63.198610367053035,"pitch":-1.8345032264128787,"raw":"[]","box":null,"action":{"kind":"search","yaw":125.1986,"pitch":-1.8345},"observed":[{"actor_id":63,"verdict":"too_small","pixels":132,"yaw_error":32.0508,"pitch_error":1.3302,"bounds":[651,209,670,219]},{"actor_id":34,"verdict":"too_small","pixels":67,"yaw_error":33.8297,"pitch_error":1.4003,"bounds":[674,209,685,216]},{"actor_id":65,"verdict":"too_small","pixels":2,"yaw_error":32.7374,"pitch_error":1.6857,"bounds":[667,210,668,211]}],"captures":2,"model_ms":257.03,"capture_ms":140.59,"tokens":2},{"frame":"1","jpeg_sha256":"7ae16675f520499ab27e0d804010f6421134ec8ebf765493f216e4e819e7c3d4","mask_sha256":"1961807e41492ed6e9d09f529d5c6ef287b67eecd49001f7f9a2aef8054e1e10","stamp":1798022908667079200,"label_stamp":1798022908677476300,"yaw":125.1985935902533,"pitch":-1.8345032621327122,"raw":"```json\n[\n\t{\"bbox_2d\": [342, 467, 394, 515], \"label\": \"most prominent car\"}\n]\n```","box":[342,467,394,515],"action":{"kind":"aim","yaw":115.1985935902533,"pitch":-1.8345032621327122},"observed":[{"actor_id":98,"verdict":"off_centre","pixels":567,"yaw_error":-12.7218,"pitch_error":0.6616,"bounds":[265,209,302,228]},{"actor_id":63,"verdict":"too_small","pixels":129,"yaw_error":-29.9679,"pitch_error":1.3184,"bounds":[120,209,139,219]},{"actor_id":34,"verdict":"too_small","pixels":57,"yaw_error":-28.185,"pitch_error":1.4185,"bounds":[142,210,152,215]},{"actor_id":65,"verdict":"too_small","pixels":2,"yaw_error":-29.3105,"pitch_error":1.6857,"bounds":[135,210,136,211]}],"captures":2,"model_ms":450.04,"capture_ms":172.23,"tokens":42},{"frame":"2","jpeg_sha256":"29f142ba7ebffe78b8d2861ae66f2c000af5b61fb4f931c72f5fe5e03b56b65d","mask_sha256":"ae7091ced489bac6dee686e416016099e999e4f36f2fdd499c2e8bae343c61ee","stamp":1798022909302461600,"label_stamp":1798022909311988400,"yaw":115.19855238608825,"pitch":-1.8345030560929272,"raw":"```json\n[\n\t{\"bbox_2d\": [452, 468, 497, 512], \"label\": \"most prominent car\"}\n]\n```","box":[452,468,497,512],"action":{"kind":"shutter"},"observed":[{"actor_id":98,"verdict":"pass","pixels":527,"yaw_error":-2.699,"pitch_error":0.6821,"bounds":[345,209,380,227]},{"actor_id":63,"verdict":"too_small","pixels":97,"yaw_error":-19.9678,"pitch_error":1.3844,"bounds":[215,209,231,218]},{"actor_id":34,"verdict":"too_small","pixels":45,"yaw_error":-18.2021,"pitch_error":1.4567,"bounds":[234,210,243,215]},{"actor_id":49,"verdict":"too_small","pixels":3,"yaw_error":3.7345,"pitch_error":1.2752,"bounds":[404,213,426,214]}],"captures":2,"model_ms":586.86,"capture_ms":151.9,"tokens":42,"confirmation":{"frame":"confirm","jpeg_sha256":"ee2bdcf7faf7cb5e74ee2c0a851f27146964b61c84bd101293c600f52f392a8d","mask_sha256":"931171db586ba3231a5f8c8c71cec2e601245c862392555275f4e2f94ba38ed2","stamp":1798022910016885200,"label_stamp":1798022910024488200,"yaw":115.19855238608825,"pitch":-1.8345030560929272,"observed":[{"actor_id":98,"verdict":"pass","pixels":527,"yaw_error":-2.699,"pitch_error":0.6821,"bounds":[345,209,380,227]},{"actor_id":63,"verdict":"too_small","pixels":97,"yaw_error":-19.9678,"pitch_error":1.3844,"bounds":[215,209,231,218]},{"actor_id":34,"verdict":"too_small","pixels":45,"yaw_error":-18.2021,"pitch_error":1.4567,"bounds":[234,210,243,215]},{"actor_id":49,"verdict":"too_small","pixels":4,"yaw_error":4.1756,"pitch_error":1.232,"bounds":[404,213,426,215]}]}}],"outcome":"pass","elapsed_ms":1977.24}},"note":"The fixed controller won. On decision three the projected controller received an empty detection despite a centred 521-pixel car. Its next sweep left no turn to spare."},{"name":"Stop sign","key":"t160-3","pair":{"ray":{"id":"t160-3","mode":"ray","anchor":"Stop_Sign_7","category":"Stop_Sign","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"869eaffadf024686b25aa313b4134571112c970f02f263b18168b77d48fd15d5","mask_sha256":"95fbbca507ea1e21d653070271bfe3e9138cb670dae9e83578130c8179f3a0b6","stamp":1798022917426650900,"label_stamp":1798022917433777400,"yaw":145.36777603437673,"pitch":12.052599262302664,"raw":"```json\n[\n\t{\"bbox_2d\": [556, 647, 570, 688], \"label\": \"most prominent stop sign\"}\n]\n```","box":[556,647,570,688],"action":{"kind":"aim","yaw":151.5362972186832,"pitch":2.397673200248615},"observed":[{"actor_id":157,"verdict":"too_small","pixels":330,"yaw_error":6.165,"pitch_error":-12.2493,"bounds":[427,286,436,380]}],"captures":2,"model_ms":474.84,"capture_ms":146.78,"tokens":43},{"frame":"1","jpeg_sha256":"64010ae6573527d7c14eb15416133ce84d307cebbba3fb3faf5a0d583d09170e","mask_sha256":"46fd9b11324f2da3a0bdb90a0bc1b24f808b72417042fe044e2bac15af63055b","stamp":1798022918097669500,"label_stamp":1798022918106318200,"yaw":151.53629713037392,"pitch":2.3976693999873357,"raw":"```json\n[\n\t{\"bbox_2d\": [495, 475, 508, 500], \"label\": \"most prominent stop sign\"}\n]\n```","box":[495,475,508,500],"action":{"kind":"shutter"},"observed":[{"actor_id":157,"verdict":"too_small","pixels":291,"yaw_error":-0.1611,"pitch_error":-2.4862,"bounds":[379,212,387,300]}],"captures":2,"model_ms":599.43,"capture_ms":167.61,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"b8d0f303b3a98a3e599882726cace68c003fe34258c0fac0042ecae470fc3a30","mask_sha256":"f74d9d275cde469db4e21aa61607d8f1de1b6ecfbfe4fc882b1a36ef937653d1","stamp":1798022918814162600,"label_stamp":1798022918826007800,"yaw":151.53629713037392,"pitch":2.3976693999873357,"observed":[{"actor_id":157,"verdict":"too_small","pixels":291,"yaw_error":-0.1611,"pitch_error":-2.4862,"bounds":[379,212,387,300]}]}}],"outcome":"too_small","elapsed_ms":1570.86},"step":{"id":"t160-3","mode":"step","anchor":"Stop_Sign_7","category":"Stop_Sign","regime":"wide","steps":[{"frame":"0","jpeg_sha256":"526ac89ea442cd291e0b19378c38b5f580d45b6d82b3c189db8148e4851d0228","mask_sha256":"83b9934c18014ebd426e52ff1bcd583a0823a5971071f3503ffdb74920470644","stamp":1798022919008773300,"label_stamp":1798022919015908000,"yaw":145.36777603437673,"pitch":12.052599262302664,"raw":"```json\n[\n\t{\"bbox_2d\": [555, 647, 569, 688], \"label\": \"most prominent stop sign\"}\n]\n```","box":[555,647,569,688],"action":{"kind":"aim","yaw":155.36777603437673,"pitch":2.052599262302664},"observed":[{"actor_id":157,"verdict":"too_small","pixels":330,"yaw_error":6.165,"pitch_error":-12.2493,"bounds":[427,286,436,380]}],"captures":2,"model_ms":505.12,"capture_ms":154.11,"tokens":43},{"frame":"1","jpeg_sha256":"dfd5a0adb26a53f4c715e7e80b37f45770f6a9ddc8cf7a4652c83a36aa43c60c","mask_sha256":"a0273435b260d2864b8172661498aad912b8dd8c72e010474809fd371eb9cf68","stamp":1798022919685749700,"label_stamp":1798022919696070800,"yaw":155.3678077079997,"pitch":2.0526017076627414,"raw":"```json\n[\n\t{\"bbox_2d\": [458, 468, 472, 500], \"label\": \"most prominent stop sign\"}\n]\n```","box":[458,468,472,500],"action":{"kind":"shutter"},"observed":[{"actor_id":157,"verdict":"too_small","pixels":359,"yaw_error":-3.9911,"pitch_error":-2.6505,"bounds":[349,209,358,297]}],"captures":2,"model_ms":512.91,"capture_ms":153.06,"tokens":43,"confirmation":{"frame":"confirm","jpeg_sha256":"6866ca4c3adadfe47c96902c8c94aff8e10274c434b23229da9e86f3d2aed7e2","mask_sha256":"4fdb4046dda84649787ec1427e5643eaf3bf75a2b4d3a20f00461e6c844eb011","stamp":1798022920302880800,"label_stamp":1798022920309963800,"yaw":155.3678077079997,"pitch":2.0526017076627414,"observed":[{"actor_id":157,"verdict":"too_small","pixels":359,"yaw_error":-3.9911,"pitch_error":-2.6505,"bounds":[349,209,358,297]}]}}],"outcome":"too_small","elapsed_ms":1470.26}},"note":"A centred target can still be too small. The fixed controller missed the 360-pixel minimum by a single pixel. The projected controller saw 291 pixels."},{"name":"Street name sign","key":"t164-0","pair":{"step":{"id":"t164-0","mode":"step","anchor":"Street_Sign_119","category":"Street_Sign","regime":"near","steps":[{"frame":"0","jpeg_sha256":"6c1caca8ab273815431d5639cfbef2bd33d658b6323e646f8e50688c127b920b","mask_sha256":"2db30ccd8e64f6c982e8c03e9eda2d70e42efdeabf082c9e45153e0d789e0aaa","stamp":1798022568373525000,"label_stamp":1798022568379944900,"yaw":-8.528410973313544,"pitch":-11.331085388565187,"raw":"[]","box":null,"action":{"kind":"search","yaw":53.4716,"pitch":-11.3311},"observed":[{"actor_id":164,"verdict":"off_centre","pixels":1420,"yaw_error":14.3223,"pitch_error":8.2681,"bounds":[488,48,507,279]},{"actor_id":167,"verdict":"too_small","pixels":43,"yaw_error":8.9765,"pitch_error":11.4941,"bounds":[448,125,459,153]}],"captures":2,"model_ms":310.19,"capture_ms":125.64,"tokens":2},{"frame":"1","jpeg_sha256":"a517e47815842afe633bcb1853c0aeb2ad9dd8c0f6721b3b892fc683aad4776b","mask_sha256":"24c34bca9d36fa57231b7e0ce69e38d799a9d2a3d0b688ec18ef83d36a93c006","stamp":1798022568817238500,"label_stamp":1798022568823679700,"yaw":53.47160501997584,"pitch":-11.33108592056089,"raw":"[]","box":null,"action":{"kind":"search","yaw":-70.5284,"pitch":-11.3311},"observed":[],"captures":2,"model_ms":245.09,"capture_ms":103.76,"tokens":2},{"frame":"2","jpeg_sha256":"6ccf0924ff37847614217a45fac24d53ea2d267a1046e6e56e4f0a9636ef1433","mask_sha256":"0cc5f11e4d6807acffd5f9167d709d2bf1e91700460cdc33161486ce3ccc22d9","stamp":1798022569198976700,"label_stamp":1798022569209187400,"yaw":-70.52837847107227,"pitch":-11.331085353569485,"raw":"[]","box":null,"action":{"kind":"give_up"},"observed":[],"captures":2,"model_ms":317.93,"capture_ms":112.96,"tokens":2}],"outcome":"give_up","elapsed_ms":1303.55},"ray":{"id":"t164-0","mode":"ray","anchor":"Street_Sign_119","category":"Street_Sign","regime":"near","steps":[{"frame":"0","jpeg_sha256":"1ca36136ff09d1b9a746f39ca10e731890feeb4f255a9f0dc640439907b98848","mask_sha256":"2db30ccd8e64f6c982e8c03e9eda2d70e42efdeabf082c9e45153e0d789e0aaa","stamp":1798022569655454700,"label_stamp":1798022569662500400,"yaw":-8.528410973313544,"pitch":-11.331085388565187,"raw":"[]","box":null,"action":{"kind":"search","yaw":53.4716,"pitch":-11.3311},"observed":[{"actor_id":164,"verdict":"off_centre","pixels":1420,"yaw_error":14.3223,"pitch_error":8.2681,"bounds":[488,48,507,279]},{"actor_id":167,"verdict":"too_small","pixels":43,"yaw_error":8.9765,"pitch_error":11.4941,"bounds":[448,125,459,153]}],"captures":2,"model_ms":274.17,"capture_ms":104.39,"tokens":2},{"frame":"1","jpeg_sha256":"09fa1940544249afaee2648ace3afd381ab8e736fcbcdf2aa55abd1bf625ad33","mask_sha256":"24c34bca9d36fa57231b7e0ce69e38d799a9d2a3d0b688ec18ef83d36a93c006","stamp":1798022570070083500,"label_stamp":1798022570077706700,"yaw":53.47160501997584,"pitch":-11.33108592056089,"raw":"[]","box":null,"action":{"kind":"search","yaw":-70.5284,"pitch":-11.3311},"observed":[],"captures":2,"model_ms":256.76,"capture_ms":114.05,"tokens":2},{"frame":"2","jpeg_sha256":"8150acd34647f72fee3e4ec1ccedb30c9c64f6143ac172c2ec79c4c2e35eea3e","mask_sha256":"0cc5f11e4d6807acffd5f9167d709d2bf1e91700460cdc33161486ce3ccc22d9","stamp":1798022570444624400,"label_stamp":1798022570451192800,"yaw":-70.52837847107227,"pitch":-11.331085353569485,"raw":"[]","box":null,"action":{"kind":"give_up"},"observed":[],"captures":2,"model_ms":246.0,"capture_ms":88.41,"tokens":2}],"outcome":"give_up","elapsed_ms":1170.23}},"note":"Both searches ended without a box. The engine still recorded 1,420 pixels of a matching sign during the fixed run. Visible area alone does not establish readability."}],"summary":{"pairs":256,"step":204,"ray":232}}
+    </script>
+    <script>
+      "use strict";
+
+const $ = (id) => document.getElementById(id);
+const { cases, images, summary } = JSON.parse($("evidence").textContent);
+const offline = !!images;
+const modes = { step: "Fixed 10°", ray: "Projected turn" };
+const outcomes = {
+  pass: ["Accepted", "The same instance passed both checks on two fresh frames."],
+  off_centre: ["Off centre", "The submitted photo placed the target outside the acceptance window."],
+  not_visible: ["Target absent", "The engine found no matching instance in the submitted photo."],
+  too_small: ["Too small", "The visible target occupied fewer than 360 pixels."],
+  not_stable: ["Unstable", "The second frame did not confirm the same instance."],
+  budget: ["Out of decisions", "The next turn would exceed the four-decision limit."],
+  give_up: ["Search ended", "The model returned no box after the available search turns."],
+  parse_error: ["Invalid output", "The response contained neither one valid box nor an empty list."],
+};
+
+const angle = (value) =>
+  Math.abs(value) < 0.05 ? "0.0°" : (value > 0 ? "+" : "") + value.toFixed(1) + "°";
+const radians = (degrees) => (degrees * Math.PI) / 180;
+const focal = 384 / Math.tan(radians(41));
+const offset = (degrees) => focal * Math.tan(radians(degrees));
+const total = () => Math.max(...Object.values(cases[index].pair).map((r) => r.steps.length));
+const layers = ["pred", "truth", "gate"];
+let index = 0;
+let decision = 0;
+let enabled = true;
+
+function explainAction(step) {
+  const { action } = step;
+  if (action.kind === "aim" || action.kind === "search") {
+    const yaw = ((action.yaw - step.yaw + 540) % 360) - 180;
+    const pitch = action.pitch - step.pitch;
+    if (action.kind === "search") return "Scan " + angle(yaw);
+    return (
+      [
+        ["Yaw", yaw],
+        ["Pitch", pitch],
+      ]
+        .filter(([, v]) => Math.abs(v) >= 0.05)
+        .map(([label, v]) => label + " " + angle(v))
+        .join(" · ") || "Hold pose"
+    );
+  }
+  return (
+    { shutter: "Take photo", budget: "Decision limit", parse_error: "Reject invalid box" }[
+      action.kind
+    ] || "End search"
+  );
+}
+
+// Convert recorded model coordinates (0–1000) and engine angles to image pixels.
+function draw(svg, step) {
+  svg.replaceChildren();
+  function add(tag, layer, attrs) {
+    const shape = document.createElementNS(svg.namespaceURI, tag);
+    shape.setAttribute("class", layer);
+    for (const [key, value] of Object.entries(attrs)) shape.setAttribute(key, value);
+    svg.append(shape);
+  }
+  const w = offset(5.5),
+    h = offset(8);
+  const windowBox = { x: 384 - w, y: 224 - h, width: 2 * w, height: 2 * h };
+  add("rect", "gate shadow", windowBox);
+  add("rect", "gate", windowBox);
+  add("path", "gate", { d: "M371 224h26M384 211v26" });
+  if (step.box) {
+    const [x, y, x2, y2] = step.box;
+    add("rect", "pred", {
+      x: x * 0.768,
+      y: y * 0.448,
+      width: (x2 - x) * 0.768,
+      height: (y2 - y) * 0.448,
+      rx: 3,
+    });
+  }
+  for (const obs of step.observed) {
+    add("circle", "truth", {
+      cx: 384 + offset(obs.yaw_error),
+      cy: 224 - offset(obs.pitch_error),
+      r: 6.5,
+    });
+  }
+}
+
+function render(mode) {
+  const run = cases[index].pair[mode];
+  const last = run.steps.length - 1;
+  const i = Math.min(decision, last);
+  const step = run.steps[i];
+  const target = step.observed[0];
+  const panel = $(mode);
+  const find = (selector) => panel.querySelector(selector);
+  const put = (selector, value) => (find(selector).textContent = value);
+  const action = explainAction(step);
+  const [status, reason] = outcomes[run.outcome];
+  const final = i === last;
+  put(".v-badge", final ? status : action);
+  find(".v-badge").className = "v-badge" + (final ? (run.outcome === "pass" ? " accept" : " fail") : "");
+  put(".v-tag", (decision > last ? "Final · " : "") + (i + 1) + " / " + run.steps.length);
+  const inference = Math.round(step.model_ms) + " ms inference";
+  const duration = (run.elapsed_ms / 1000).toFixed(2) + " s total";
+  put(".v-time", final ? duration : inference);
+  put(".pixels", (target?.pixels ?? 0).toLocaleString("en") + " px");
+  put(".yaw", target ? angle(target.yaw_error) : "—");
+  put(".pitch", target ? angle(target.pitch_error) : "—");
+  put(".action", action);
+  put(".outcome", final ? inference : "Final · " + status + " · " + duration);
+  put(
+    ".explain",
+    final
+      ? reason
+      : step.action.kind === "search"
+        ? "No detection. Sweep to a new heading and request another image."
+        : mode === "step"
+          ? "Move by 10° on each axis outside the target window."
+          : "Turn by the angle of the ray through the predicted centre.",
+  );
+  put(
+    "pre",
+    step.raw +
+      "\n\n" +
+      JSON.stringify(
+        {
+          action: step.action,
+          matching_instances: step.observed,
+          confirmation: step.confirmation?.observed,
+          model_ms: step.model_ms,
+          jpeg_sha256: step.jpeg_sha256,
+        },
+        null,
+        2,
+      ),
+  );
+  const image = find("img");
+  image.alt = modes[mode] + ", " + cases[index].name + ", decision " + (i + 1);
+  if (image.dataset.frame !== step.jpeg_sha256) {
+    image.dataset.frame = step.jpeg_sha256;
+    find(".image-error").hidden = true;
+    image.src = offline
+      ? "data:image/jpeg;base64," + images[step.jpeg_sha256]
+      : "frames/" + step.jpeg_sha256 + ".jpg";
+  }
+  draw(find("svg"), step);
+}
+
+// Keep the seven hand-picked examples separate from the full evaluation.
+const outcomeGroups = [
+  ["Projected only", false, true],
+  ["Fixed only", true, false],
+  ["Both pass", true, true],
+  ["Neither passes", false, false],
+];
+const examples = [];
+for (const [label, fixed, projected] of outcomeGroups) {
+  const indices = cases.flatMap(({ pair }, i) =>
+    (pair.step.outcome === "pass") === fixed && (pair.ray.outcome === "pass") === projected ? [i] : [],
+  );
+  if (!indices.length) continue;
+  const link = document.createElement("button");
+  link.textContent = label;
+  link.onclick = () => {
+    openCase(indices.find((i) => i > index) ?? indices[0]);
+    $("cases").focus({ preventScroll: true });
+    $("cases").scrollIntoView({ block: "nearest" });
+  };
+  examples.push({ indices, link });
+  $("examples").append(link);
+}
+$("examples").hidden = examples.length < 2;
+
+function show(next) {
+  decision = Math.max(0, Math.min(total() - 1, next));
+  const current = cases[index];
+  for (const { indices, link } of examples) {
+    link.setAttribute("aria-current", String(indices.includes(index)));
+    const nextIndex = indices.find((i) => i > index) ?? indices[0];
+    link.title = "Show " + cases[nextIndex].name + " / " + cases[nextIndex].key;
+  }
+  $("cases").value = String(index);
+  $("case-id").textContent =
+    "Paired replay　/　" +
+    current.key +
+    "　/　" +
+    (current.pair.ray.regime === "near" ? "Narrow" : "Wide") +
+    " start";
+  $("target").textContent =
+    "Photograph " + (current.name === "Outdoor chair" ? "an " : "a ") + current.name.toLowerCase();
+  $("note").textContent =
+    current.note || "Both controllers start from the same camera pose. Each has up to four decisions.";
+  const bar = $("steps");
+  if (bar.children.length !== total()) {
+    bar.replaceChildren();
+    for (let i = 0; i < total(); i++) {
+      const button = document.createElement("button");
+      button.textContent = i + 1;
+      button.setAttribute("aria-label", "Decision " + (i + 1));
+      button.onclick = () => show(i);
+      bar.append(button);
+    }
+  }
+  [...bar.children].forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === decision)));
+  for (const mode of Object.keys(modes)) render(mode);
+  if ($("split-view").open) showFrames();
+  $("announcement").textContent =
+    `${current.name}, decision ${decision + 1} of ${total()}. Fixed: ${$("step").querySelector(".v-badge").textContent}. Projected: ${$("ray").querySelector(".v-badge").textContent}.`;
+  // File previews can run in a restricted origin without history access.
+  try {
+    history.replaceState(
+      null,
+      "",
+      "#" + new URLSearchParams({ case: current.key, decision: decision + 1 }),
+    );
+  } catch {}
+}
+
+function openCase(i) {
+  index = (i + cases.length) % cases.length;
+  show(total() - 1);
+}
+function restore() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  index = Math.max(
+    0,
+    cases.findIndex((c) => c.key === params.get("case")),
+  );
+  const value = Number(params.get("decision"));
+  show(Number.isInteger(value) && value > 0 ? value - 1 : total() - 1);
+}
+function updateLayers() {
+  for (const key of layers) $("shots").classList.toggle("hide-" + key, !$(key).checked);
+  $("shots").classList.toggle("v-clean", !enabled);
+  $("v-mask").setAttribute("aria-pressed", String(enabled && layers.some((key) => $(key).checked)));
+  document.querySelector(".v-labels").classList.toggle("muted", !enabled);
+  if ($("split-view").open) syncOverlays();
+}
+for (const key of layers)
+  $(key).onchange = () => {
+    enabled = true;
+    updateLayers();
+  };
+$("v-mask").onclick = () => {
+  if (layers.every((key) => !$(key).checked)) {
+    for (const key of layers) $(key).checked = true;
+    enabled = true;
+  } else enabled = !enabled;
+  updateLayers();
+};
+
+for (const [mode, name] of Object.entries(modes)) {
+  const panel = $(mode);
+  panel.append($("camera").content.cloneNode(true));
+  const title = panel.querySelector("h2");
+  title.id = mode + "-heading";
+  title.textContent = name;
+  panel.querySelector("img").onerror = () => (panel.querySelector(".image-error").hidden = false);
+}
+cases.forEach((c, i) => {
+  const label =
+    String(i + 1).padStart(2, "0") +
+    "　" +
+    c.name +
+    " / " +
+    c.key +
+    " / " +
+    (c.pair.ray.regime === "near" ? "narrow" : "wide");
+  $("cases").add(new Option(label, String(i)));
+});
+$("cases").onchange = () => openCase(Number($("cases").value));
+$("prev").onclick = () => openCase(index - 1);
+$("next").onclick = () => openCase(index + 1);
+$("final").onclick = () => show(total() - 1);
+$("protocol").onclick = () => $("method").showModal();
+$("close").onclick = () => $("method").close();
+$("method").onclick = (event) => {
+  if (event.target === $("method")) $("method").close();
+};
+// Compare the two visible frames, including the held final frame of a shorter run.
+function syncOverlays() {
+  for (const cls of ["v-clean", ...layers.map((key) => "hide-" + key)])
+    $("captures").classList.toggle(cls, $("shots").classList.contains(cls));
+}
+function showFrames() {
+  $("split-title").textContent = cases[index].name + " · " + cases[index].key;
+  const captures = ["step", "ray"].map((mode, i) => {
+    const panel = $(mode);
+    const tag = panel.querySelector(".v-tag").textContent;
+    $(i ? "projected-label" : "fixed-label").textContent = modes[mode] + " · " + tag;
+    const photo = panel.querySelector(".v-photo").cloneNode(true);
+    photo.querySelectorAll(".v-tag, .v-time").forEach((el) => el.remove());
+    photo.querySelector("img").onerror = () => (photo.querySelector(".image-error").hidden = false);
+    return photo;
+  });
+  $("captures").replaceChildren(...captures);
+  syncOverlays();
+}
+const slider = $("reveal");
+function slide(value) {
+  slider.value = value;
+  $("blend").style.setProperty("--split", slider.value + "%");
+  slider.setAttribute("aria-valuetext", slider.value + "% fixed, " + (100 - slider.valueAsNumber) + "% projected");
+}
+function drag(event) {
+  const box = slider.getBoundingClientRect();
+  slide(Math.round(((event.clientX - box.left) / box.width) * 100));
+}
+slider.oninput = () => slide(slider.value);
+slider.onpointerdown = (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  slider.focus({ preventScroll: true });
+  slider.setPointerCapture(event.pointerId);
+  drag(event);
+};
+slider.onpointermove = (event) => {
+  if (slider.hasPointerCapture(event.pointerId)) drag(event);
+};
+$("split").onclick = () => {
+  showFrames();
+  slide(50);
+  $("split-view").showModal();
+};
+$("centre").onclick = () => {
+  slide(50);
+  slider.focus();
+};
+$("split-close").onclick = () => $("split-view").close();
+$("split-view").onclick = (event) => {
+  if (event.target === $("split-view")) $("split-view").close();
+};
+$("split-view").onclose = () => $("captures").replaceChildren();
+document.addEventListener("keydown", (event) => {
+  if (
+    $("method").open ||
+    $("split-view").open ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.target.tagName === "SELECT"
+  )
+    return;
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    show(decision + (event.key === "ArrowRight" ? 1 : -1));
+  }
+});
+const percentage = (n) => ((100 * n) / summary.pairs).toFixed(1) + "%";
+$("total").textContent = "Completion across " + summary.pairs + " pairs";
+$("fixed-result").textContent = percentage(summary.step);
+$("ray-result").textContent = percentage(summary.ray);
+$("comparison").textContent =
+  `Fixed turns completed ${summary.step} of ${summary.pairs} tasks. Projected turns completed ${summary.ray}. The ${cases.length} selected examples come from one map.`;
+$("caption").textContent =
+  `Qwen3-VL-2B · ${cases.length} selected pairs on one map · 768 × 448 captures${offline ? " · Offline" : ""}`;
+window.addEventListener("hashchange", restore);
+restore();
+
+    </script>
+  </body>
+</html>

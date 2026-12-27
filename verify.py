@@ -172,9 +172,18 @@ def check_viewer(rows):
             check(row == view["pair"][mode], "viewer and trace disagree")
             hashes.update(s["jpeg_sha256"] for s in row["steps"])
     check(hashes == set(values["images"]), "viewer image set mismatch")
+    rollup = {"pairs": len(rows) // 2}
+    for mode in ("step", "ray"):
+        rollup[mode] = sum(r["mode"] == mode and r["outcome"] == "pass" for r in rows)
+    check(values["summary"] == rollup, "wrong inspector totals")
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    tag = '<script id="evidence" type="application/json">'
+    web = json.loads(page.split(tag, 1)[1].split("</script>", 1)[0])
+    check(web == {"cases": values["cases"], "summary": rollup}, "web replay differs")
     for h in hashes:
         b = base64.b64decode(values["images"][h], validate=True)
         check(hashlib.sha256(b).hexdigest() == h, "viewer JPEG changed")
+        check((ROOT / "docs/frames" / (h + ".jpg")).read_bytes() == b, "web JPEG changed")
     print("inspector", len(notes), "cases,", len(hashes), "verified camera JPEGs")
 
 

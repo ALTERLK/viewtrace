@@ -8,7 +8,7 @@ ViewTrace combines a Python test harness, C++17 camera controls and an independe
 
 [![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](docs/inspect.html)
 
-In `t066-0` both runs started with the same box prediction. A 26.6° yaw correction let the bot submit on decision two. The fixed controller reached an acceptable view but ran out of decisions before it submitted. Open the downloaded HTML locally to step through seven examples, including a case the fixed controller won. The inspector needs no network connection.
+In `t066-0` both runs started with the same box prediction. A 26.6° yaw correction let the bot submit on decision two. The fixed controller reached an acceptable view but ran out of decisions before it submitted. Open the downloaded HTML locally to step through seven examples, including a case the fixed controller won. The inspector needs no network connection. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads only the JPEGs needed for each decision.
 
 ## The paired test
 

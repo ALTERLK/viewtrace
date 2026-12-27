@@ -1,6 +1,8 @@
 """Build a single-file, offline inspector from *actual* model-input JPEGs.
 
 Run with 'python tools/inspector.py runs/test docs/inspect.html'.
+Use --archive docs/inspect.html with results/test to rebuild from saved images.
+Add --web docs/index.html to emit a second page with on-demand JPEGs.
 Replace --sample to curate a different set of paired cases. No game assets,
 external web resources or browser libraries are required.
 """
@@ -62,7 +64,27 @@ def default_cases(pairs):
     return result
 
 
-def assemble(source, destination, sample, notes=None):
+def archive_images(path):
+    text = path.read_text(encoding="utf8")
+    tag = '<script id="evidence" type="application/json">'
+    return json.loads(text.split(tag, 1)[1].split("</script>", 1)[0])["images"]
+
+
+def render(destination, evidence, offline):
+    html = TEMPLATE.read_text(encoding="utf8")
+    for key, extension in [("__STYLES__", ".css"), ("__PROGRAM__", ".js")]:
+        html = html.replace(key, TEMPLATE.with_suffix(extension).read_text(encoding="utf8"))
+    html = html.replace("__IMAGE_POLICY__", "data:" if offline else "'self'")
+    payload = json.dumps(evidence, separators=(",", ":"), ensure_ascii=True)
+    html = html.replace("__EVIDENCE__", payload.replace("<", r"\u003c"))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(html, encoding="utf8", newline="\n")
+
+
+def assemble(source, destination, sample, notes=None, *, archive=None, web=None):
+    if web and web.resolve() == destination.resolve():
+        raise ValueError("web and offline outputs must differ")
+    saved = archive_images(archive) if archive else None
     pairs = read_rows(source)
     captions = json.loads(notes.read_text(encoding="utf8")) if notes else {}
     chosen = sample or list(captions) or default_cases(pairs)
@@ -72,7 +94,10 @@ def assemble(source, destination, sample, notes=None):
         group = pairs[key]
         for mode, r in group.items():
             for s in r["steps"]:
-                jpg = (source / "frames" / key / mode / (s["frame"] + ".jpg")).read_bytes()
+                if saved is not None:
+                    jpg = base64.b64decode(saved[s["jpeg_sha256"]], validate=True)
+                else:
+                    jpg = (source / "frames" / key / mode / (s["frame"] + ".jpg")).read_bytes()
                 if sha256(jpg).hexdigest() != s["jpeg_sha256"]:
                     raise ValueError("input JPEG changed")
                 images[s["jpeg_sha256"]] = base64.b64encode(jpg).decode("ascii")
@@ -85,14 +110,17 @@ def assemble(source, destination, sample, notes=None):
             }
         )
     assert scenarios
-    payload = json.dumps(
-        {"cases": scenarios, "images": images}, separators=(",", ":"), ensure_ascii=True
-    )
-    html = TEMPLATE.read_text(encoding="utf8").replace(
-        "__EVIDENCE__", payload.replace("<", r"\u003c")
-    )
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(html, encoding="utf8", newline="\n")
+    summary = {"pairs": len(pairs)}
+    for mode in ("step", "ray"):
+        summary[mode] = sum(item[mode]["outcome"] == "pass" for item in pairs.values())
+    evidence = {"cases": scenarios, "summary": summary}
+    render(destination, {**evidence, "images": images}, offline=True)
+    if web:
+        frames = web.parent / "frames"
+        frames.mkdir(parents=True, exist_ok=True)
+        for digest, encoded in images.items():
+            (frames / (digest + ".jpg")).write_bytes(base64.b64decode(encoded))
+        render(web, evidence, offline=False)
     print(chosen, len(images), "frames", destination.stat().st_size, "bytes")
 
 
@@ -104,5 +132,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "--notes", type=Path, help="optional JSON with one note per selected case ID"
     )
+    parser.add_argument("--archive", type=Path, help="read JPEGs from an offline inspector")
+    parser.add_argument("--web", type=Path, help="also write HTML with sibling frames/ images")
     args = parser.parse_args()
-    assemble(args.source, args.destination, args.sample, args.notes)
+    assemble(
+        args.source, args.destination, args.sample, args.notes, archive=args.archive, web=args.web
+    )

@@ -87,6 +87,30 @@ python tools/inspector.py runs/test runs/inspect.html
 
 The live replay follows the full action sequence for each rejected photo, starting from the configured pose. The supplemental recheck jumps directly to the recorded shutter pose for every submitted photo and reads two new instance masks. Neither calls the VLM again. Use a new output directory for the recheck. It refuses to overwrite an existing archive.
 
+### Rebuild the two camera views
+
+Open `docs/inspect.html` for the full offline viewer, or serve `docs/` from a
+local web server to load just the JPEGs needed for each decision.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open `http://127.0.0.1:8000/` and select a case. Use the arrow keys to step
+through decisions. Each overlay can be toggled separately. The Overlay
+button hides the three layers together and restores the selection. A shorter
+run holds its final image. Expand the evidence under either image to inspect
+the original response, action, matching instances and confirmation.
+
+To refresh both pages after editing `tools/inspector.html`, `.css` or `.js`,
+read the original camera bytes from the saved viewer and the records from
+the paired log. The builder checks the JPEG hashes before writing either page.
+
+```sh
+python tools/inspector.py results/test docs/inspect.html --archive docs/inspect.html --notes docs/examples.json --web docs/index.html
+python verify.py
+```
+
 The inspector builder defaults to examples selected from the current run. The checked-in viewer used the original capture directory and the option `--notes docs/examples.json`. Those captions describe only the published trial. The portable archive keeps the logged model responses and all grading masks, while full RGB data is limited to the illustrated cases.
 
 The run directory includes the exact input JPEG, instance PNGs, timestamps, camera commands, raw VLM response, parsed box and verification reason. A frame pair comes from one AirSim image request. Motion after a cut is guarded by a fresh timestamp and pose check. The first render after a move is discarded.
