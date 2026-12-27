@@ -12,7 +12,7 @@
     <title>ViewTrace · Compare camera turns in Unreal Engine</title>
     <meta
       name="description"
-      content="Both cameras found the same car. Why did only one take a photo? Compare seven pairs of original camera views and replay 256 pairs of recorded decisions and engine masks."
+      content="Compare seven pairs of original camera views and replay 256 pairs of recorded decisions and engine masks from Unreal Engine."
     />
     <link rel="canonical" href="https://alterlk.github.io/viewtrace/" />
     <meta property="og:title" content="ViewTrace · Compare camera turns in Unreal Engine" />
@@ -25,7 +25,7 @@
     <meta property="og:image" content="https://alterlk.github.io/viewtrace/social-preview.png" />
     <meta
       property="og:image:alt"
-      content="Two views of a parked car. The camera using fixed 10° turns ran out of moves. A 26.6° turn let the other take the photo on move two."
+      content="Two recorded views of a parked car. The camera with fixed 10° turns is out of decisions. The one with the projected turn took its photo on decision two and was accepted."
     />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="900" />
@@ -74,10 +74,7 @@
           </button>
         </div>
         <nav class="row navend">
-          <span class="quality">
-            <span class="dot"></span>
-            AirSimNH · UE 4.27
-          </span>
+          <span class="quality">AirSimNH, UE 4.27</span>
           <a href="https://github.com/ALTERLK/viewtrace" target="_blank" rel="noopener noreferrer">
             GitHub
             <svg
@@ -100,8 +97,8 @@
     <main class="inner v-inner">
       <div class="v-intro spread">
         <div>
-          <div class="eyebrow" id="case-id">Paired replay</div>
-          <h1 id="target"><noscript>Can the camera get the shot in four moves?</noscript></h1>
+          <div id="case-id">Paired replay</div>
+          <h1 id="target"><noscript>Two ways to turn a camera toward a target</noscript></h1>
           <noscript>
             <p>
               Two cameras start at the same position and use the same vision-language model.
@@ -147,7 +144,7 @@
               stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
               <circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.5 4.5"/>
             </svg>
-            <span>Browse pairs</span><span id="position" class="mono"></span>
+            <span>Browse pairs</span><span id="position"></span>
           </button>
           <button id="next" aria-label="Next case">
             <svg
@@ -239,7 +236,7 @@
       </div>
       <div class="v-note">
         <div>
-          <div class="eyebrow">Case finding</div>
+          <h2>About this case</h2>
           <p id="note"></p>
           <div id="examples" role="group" aria-label="Jump to a recorded example by result"></div>
         </div>
@@ -476,7 +473,7 @@
           <summary>Model response and engine evidence</summary>
           <pre tabindex="0" role="region" aria-label="Recorded response and engine evidence"></pre>
         </details>
-        <span class="outcome mono"></span>
+        <span class="outcome"></span>
       </div>
     </template>
     <script id="evidence" type="application/json">
