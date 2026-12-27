@@ -1,14 +1,18 @@
 # ViewTrace
 
-A vision-language bot has up to four decisions to find and photograph an object in an Unreal Engine town. The bot can scan, aim or press the shutter. **The model never grades its own shot.**
+**Both cameras got the parked car in frame. Only one took the photo.**
+
+In ViewTrace, a vision-language model gets up to four moves in an Unreal Engine town. Scanning, aiming and pressing the shutter each cost a move. A camera can find the car and still run out of time.
 
 [**Compare camera turns online**](https://alterlk.github.io/viewtrace/) · [One-page evaluation](docs/evaluation.pdf) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html) · [All 256 pairs](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
 
-ViewTrace combines a Python test harness, C++17 camera controls and an independent scoring layer in Microsoft AirSimNH on UE 4.27.2. Qwen3-VL-2B-Instruct predicts a box or an empty list from a screenshot and an object description. Turning through the angle to the predicted centre completed **232/256** tasks, compared with **204/256** for fixed 10° turns.
+Each pair starts from the same pose with the same model. Only the turning rule changes. Fixed 10° turns completed **204 of 256 tasks**. Turning by the angle to the predicted centre completed **232**. The checker uses engine data to score each photo independently of the model.
 
 [![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](https://alterlk.github.io/viewtrace/)
 
-In `t066-0` both runs started with the same box prediction. A 26.6° yaw correction let the bot submit on decision two. The fixed controller reached an acceptable view but ran out of decisions before it submitted. Open the downloaded HTML locally to step through seven examples, including a case the fixed controller won. The inspector needs no network connection. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads only the JPEGs needed for each decision.
+[Start at the first decision](https://alterlk.github.io/viewtrace/#case=t066-0&decision=1). Both runs predict the same box. A 26.6° yaw correction lets one camera take the shot on its second move. The other spends its last move aiming. The [offline inspector](docs/inspect.html) includes seven examples, including one the fixed controller won.
+
+The Python harness runs Qwen3-VL-2B-Instruct with C++17 camera controls in Microsoft AirSimNH on UE 4.27.2. Given a screenshot and an object description, the model returns a box or an empty list. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads the JPEGs for each decision on demand.
 
 ## The paired test
 
