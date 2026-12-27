@@ -5,7 +5,7 @@ from hashlib import sha256
 
 import pytest
 
-from tools.inspector import assemble
+from tools.inspector import assemble, read_rows
 
 
 def example(root):
@@ -62,3 +62,35 @@ def test_web_must_not_replace_the_standalone_file(tmp_path):
     output = tmp_path / "inspect.html"
     with pytest.raises(ValueError, match="outputs must differ"):
         assemble(tmp_path, output, ["trial"], web=output)
+
+
+def test_full_archive_rejects_incomplete_pairs(tmp_path):
+    example(tmp_path)
+    log = tmp_path / "runs.jsonl"
+    log.write_text(log.read_text(encoding="utf8").splitlines()[0], encoding="utf8")
+    with pytest.raises(ValueError, match="both camera runs"):
+        read_rows(tmp_path, require_complete=True)
+
+
+def test_only_camera_examples_require_images(tmp_path, monkeypatch):
+    from tools import masks
+
+    example(tmp_path)
+    log = tmp_path / "runs.jsonl"
+    more = log.read_text(encoding="utf8").replace('"trial"', '"extra"')
+    log.write_text(log.read_text(encoding="utf8") + "\n" + more, encoding="utf8")
+    monkeypatch.setattr(
+        masks, "build_masks", lambda path, pairs: {k: b"test sheet" for k in pairs}
+    )
+    offline = tmp_path / "docs/inspect.html"
+    web = tmp_path / "docs/index.html"
+    assemble(tmp_path, offline, ["trial"], web=web, all_pairs=True)
+    data = payload(offline)
+    assert [(v["key"], v["original"]) for v in data["cases"]] == [
+        ("trial", True),
+        ("extra", False),
+    ]
+    assert set(data.pop("sheets")) == {"trial", "extra"}
+    assert len(data.pop("images")) == 1
+    assert (web.parent / "masks/extra.png").read_bytes() == b"test sheet"
+    assert data["masks"] and data == payload(web)

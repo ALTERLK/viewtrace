@@ -4,7 +4,11 @@
 
 In ViewTrace, a vision-language model gets up to four moves in an Unreal Engine town. Scanning, aiming and pressing the shutter each cost a move. A camera can find the car and still run out of time.
 
-[**Compare camera turns online**](https://alterlk.github.io/viewtrace/) · [One-page evaluation](docs/evaluation.pdf) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html) · [All 256 pairs](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
+[**Original camera frames · 7 pairs**](https://alterlk.github.io/viewtrace/) · [**Data replay · 256 pairs**](https://alterlk.github.io/viewtrace/#case=t123-2&decision=2&view=data) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html)
+
+Try [the garden chairs](https://alterlk.github.io/viewtrace/#case=t123-2&decision=2&view=data). Both cameras have used two moves. One has already taken a photo. The other is still turning. **Data replay** colours the recorded object masks so you can follow the chairs and compare the model’s box with the engine’s measurements. Only the seven pairs under **Original frames** include the camera JPEGs the model saw.
+
+[One-page evaluation](docs/evaluation.pdf) · [Results table](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
 
 Each pair starts from the same pose with the same model. Only the turning rule changes. Fixed 10° turns completed **204 of 256 tasks**. Turning by the angle to the predicted centre completed **232**. The checker uses engine data to score each photo independently of the model.
 

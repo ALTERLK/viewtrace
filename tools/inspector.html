@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src __IMAGE_POLICY__; base-uri 'none'; form-action 'none'"
@@ -11,13 +12,13 @@
     <title>ViewTrace · Compare camera turns in Unreal Engine</title>
     <meta
       name="description"
-      content="Both cameras found the same car. Why did only one take the photo? Replay each turn and see how a vision-language model guides the camera in Unreal Engine."
+      content="Both cameras found the same car. Why did only one take a photo? Compare seven pairs of original camera views and replay 256 pairs of recorded decisions and engine masks."
     />
     <link rel="canonical" href="https://alterlk.github.io/viewtrace/" />
     <meta property="og:title" content="ViewTrace · Compare camera turns in Unreal Engine" />
     <meta
       property="og:description"
-      content="Both cameras found the same car. Why did only one take the photo? Replay each turn and see how a vision-language model guides the camera in Unreal Engine."
+      content="Compare seven pairs of original camera views and replay 256 pairs of recorded decisions and engine masks from Unreal Engine."
     />
     <meta property="og:url" content="https://alterlk.github.io/viewtrace/" />
     <meta property="og:type" content="website" />
@@ -35,7 +36,7 @@
   </head>
   <body>
     <header class="headrow">
-      <div class="inner spread">
+      <div class="inner spread head-layout">
         <div class="brand row">
           <svg
             viewBox="0 0 32 32"
@@ -54,6 +55,23 @@
           </svg>
           ViewTrace
           <span>Camera evaluation</span>
+        </div>
+        <div id="source" role="group" aria-label="Replay source" hidden>
+          <button id="originals" aria-pressed="true">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"
+              stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
+              <path d="M2 5.5h4l1.5-2h5l1.5 2h4V17H2z"/>
+              <circle cx="10" cy="11" r="3.4"/>
+            </svg>
+            Original frames <span id="camera-count"></span>
+          </button>
+          <button id="data" aria-pressed="false">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"
+              stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M2 6l8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/>
+            </svg>
+            Data replay <span id="pair-count"></span>
+          </button>
         </div>
         <nav class="row navend">
           <span class="quality">
@@ -108,7 +126,7 @@
               <path d="m14 6-6 6 6 6" />
             </svg>
           </button>
-          <label>
+          <label id="original-select">
             <select id="cases" aria-label="Recorded case"></select>
             <svg
               width="17"
@@ -124,6 +142,13 @@
               <path d="m6 9 6 6 6-6" />
             </svg>
           </label>
+          <button id="browse" aria-haspopup="dialog" aria-controls="library" hidden>
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor"
+              stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.75"/><path d="m13 13 4.5 4.5"/>
+            </svg>
+            <span>Browse pairs</span><span id="position" class="mono"></span>
+          </button>
           <button id="next" aria-label="Next case">
             <svg
               width="18"
@@ -141,11 +166,27 @@
           </button>
         </div>
       </div>
+      <div id="source-notice" class="source-key" role="status" hidden>
+        <span id="source-change"></span>
+        <button id="return-data">Back to data</button>
+      </div>
+      <div class="source-key" id="mask-key" hidden>
+        <span><strong>Engine masks</strong> · Recorded object pixels, with colours added for display.</span>
+        <span class="swatch target">Requested class</span>
+        <span class="swatch other">Other labelled objects</span>
+      </div>
       <div class="v-toolbar spread">
         <div class="row v-steps" role="group" aria-label="Decision">
           <span>Decision</span>
+          <button id="play" aria-label="Play decisions" title="Play decisions">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              <path id="play-icon" d="M4 2l10 6-10 6z"/>
+            </svg>
+          </button>
           <div id="steps" class="row"></div>
           <button id="final" aria-label="Final frames">Final<span> frames</span></button>
+          <button id="confirm" aria-pressed="false" hidden
+            title="Inspect the fresh engine mask after each shutter decision">Check<span> frame</span></button>
           <button id="split" aria-label="Compare these frames in split view" aria-haspopup="dialog">
             <svg width="15" height="15" aria-hidden="true" viewBox="0 0 20 20" fill="none"
               stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -191,6 +232,10 @@
       <div class="v-grid" id="shots">
         <section id="step" class="v-card" aria-labelledby="step-heading"></section>
         <section id="ray" class="v-card" aria-labelledby="ray-heading"></section>
+      </div>
+      <div id="data-caption" hidden>
+        <span id="mask-description"></span>
+        <button id="clear-filter" hidden>Clear filters</button>
       </div>
       <div class="v-note">
         <div>
@@ -268,6 +313,44 @@
         Change decision
       </span>
     </footer>
+    <dialog id="library" aria-labelledby="library-title">
+      <header>
+        <h2 id="library-title">Browse recorded pairs</h2>
+        <button id="library-close" aria-label="Close pair browser">×</button>
+      </header>
+      <div class="search-row">
+        <label>
+          Find a pair
+          <input id="query" type="search" placeholder="Case ID or target" autocomplete="off"
+            autocapitalize="none" spellcheck="false" autofocus />
+        </label>
+        <label>
+          Target
+          <select id="category"><option value="">All targets</option></select>
+        </label>
+        <label>
+          Result
+          <select id="outcome"><option value="">All results</option></select>
+        </label>
+        <label>
+          Start
+          <select id="regime">
+            <option value="">All starts</option>
+            <option value="near">Narrow</option>
+            <option value="wide">Wide</option>
+          </select>
+        </label>
+      </div>
+      <div class="spread search-count">
+        <span id="matches-count" role="status"></span>
+        <button id="reset-query">Clear filters</button>
+      </div>
+      <div class="library-head" aria-hidden="true">
+        <span>Case</span><span>Target</span><span>Start</span><span>Fixed 10°</span><span>Projected</span>
+      </div>
+      <div id="matches" role="group" aria-label="Matching recorded pairs"></div>
+      <p class="library-hint">Choose a pair to keep the current filters. Each pair has two runs from the same starting pose.</p>
+    </dialog>
     <dialog id="split-view" aria-labelledby="split-title" aria-describedby="split-hint">
       <header>
         <h2 id="split-title">Frame comparison</h2>
@@ -322,7 +405,16 @@
           ±5.5° yaw and ±8° pitch on two fresh frames. A controller that finishes early keeps its last
           image on screen.
         </p>
+        <p>
+          More than one object can qualify. The area and angles below each view describe the
+          first matching object in the record. Expand the evidence to see all of them.
+        </p>
         <p id="comparison"></p>
+        <p id="sources-help" hidden>
+          Original frames show the JPEGs sent to the model. Data replay shows the engine’s instance
+          masks at the same resolution. The model never saw these masks. Choose Check to inspect
+          the second measurement after a photo. It costs no decision and has no model box.
+        </p>
         <a
           href="https://github.com/ALTERLK/viewtrace/blob/main/PROTOCOL.md"
           target="_blank"
@@ -353,10 +445,11 @@
       <div class="v-photo">
         <img alt="" width="768" height="448" />
         <svg viewBox="0 0 768 448" aria-hidden="true" class="v-overlay"></svg>
+        <span class="mask-empty" hidden></span>
         <span class="v-tag"></span>
         <span class="v-time"></span>
         <span class="image-error" hidden>
-          Camera frame unavailable. Open the complete offline inspector.
+          Frame unavailable. Open the offline inspector.
         </span>
       </div>
       <div class="v-stats">
@@ -390,6 +483,8 @@
       __EVIDENCE__
     </script>
     <script>
+      "use strict";
+      __LIBRARY__
       __PROGRAM__
     </script>
   </body>

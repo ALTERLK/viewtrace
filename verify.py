@@ -161,16 +161,25 @@ def check_viewer(rows):
     )[0]
     values = json.loads(contents)
     notes = read(ROOT / "docs/examples.json")
-    check([v["key"] for v in values["cases"]] == list(notes), "example list differs")
+    photos = [v["key"] for v in values["cases"] if v["original"]]
+    check(photos == list(notes), "camera example list differs")
+    keys = {r["id"] for r in rows}
+    check(values["masks"] is True, "missing data replay")
+    check(len(values["cases"]) == len(keys), "wrong number of replay pairs")
+    check({v["key"] for v in values["cases"]} == keys, "data replay list differs")
+    check(set(values["sheets"]) == keys, "wrong mask sheet set")
     by_key = {(r["id"], r["mode"]): r for r in rows}
     hashes = set()
     for view in values["cases"]:
         k = view["key"]
-        check(view["note"] == notes[k], "wrong example note")
+        check(view["note"] == notes.get(k, ""), "wrong example note")
+        png = base64.b64decode(values["sheets"][k], validate=True)
+        check((ROOT / "docs/masks" / (k + ".png")).read_bytes() == png, "web mask changed")
         for mode in ("step", "ray"):
             row = by_key[k, mode]
             check(row == view["pair"][mode], "viewer and trace disagree")
-            hashes.update(s["jpeg_sha256"] for s in row["steps"])
+            if view["original"]:
+                hashes.update(s["jpeg_sha256"] for s in row["steps"])
     check(hashes == set(values["images"]), "viewer image set mismatch")
     rollup = {"pairs": len(rows) // 2}
     for mode in ("step", "ray"):
@@ -179,12 +188,13 @@ def check_viewer(rows):
     page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
     tag = '<script id="evidence" type="application/json">'
     web = json.loads(page.split(tag, 1)[1].split("</script>", 1)[0])
-    check(web == {"cases": values["cases"], "summary": rollup}, "web replay differs")
+    expected = {"cases": values["cases"], "summary": rollup, "masks": True}
+    check(web == expected, "web replay differs")
     for h in hashes:
         b = base64.b64decode(values["images"][h], validate=True)
         check(hashlib.sha256(b).hexdigest() == h, "viewer JPEG changed")
         check((ROOT / "docs/frames" / (h + ".jpg")).read_bytes() == b, "web JPEG changed")
-    print("inspector", len(notes), "cases,", len(hashes), "verified camera JPEGs")
+    print("inspector", len(keys), "pairs,", len(photos), "with", len(hashes), "camera JPEGs")
 
 
 def main():

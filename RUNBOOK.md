@@ -89,29 +89,46 @@ The live replay follows the full action sequence for each rejected photo, starti
 
 ### Rebuild the two camera views
 
-Open `docs/inspect.html` for the full offline viewer, or serve `docs/` from a
-local web server to load just the JPEGs needed for each decision.
+Open `docs/inspect.html` for a self-contained offline viewer, or serve `docs/` from a
+local web server. The hosted viewer loads camera JPEGs or a mask sheet on demand.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open `http://127.0.0.1:8000/` and select a case. Use the arrow keys to step
-through decisions. Each overlay can be toggled separately. The Overlay
-button hides the three layers together and restores the selection. A shorter
-run holds its final image. Expand the evidence under either image to inspect
-the original response, action, matching instances and confirmation.
+Open `http://127.0.0.1:8000/` and select a source.
 
-To refresh both pages after editing `tools/inspector.html`, `.css` or `.js`,
-read the original camera bytes from the saved viewer and the records from
-the paired log. The builder checks the JPEG hashes before writing either page.
+- **Original frames** shows the 44 model-input JPEGs saved for seven paired cases.
+- **Data replay** covers all 256 pairs, including those seven. **Browse pairs** lets
+  you search by ID and filter by target, result or starting offset. For example,
+  `#case=t123-2&decision=2&view=data` opens the second decision in the chair test.
+  The teal marks are the requested class. Grey indicates other labelled objects.
+  The model never saw this colour map.
+
+Press Play or use the arrow keys to step through decisions. Each overlay can
+be toggled independently. **Overlay** hides the three layers together and
+restores the selection. A shorter run holds its last view. In data mode,
+**Check** displays a second engine capture from each camera that fired.
+The model made no additional decision. Expand the evidence to inspect the
+response, camera pose, recorded action, matching instances and confirmation.
+
+To refresh both pages, read the camera bytes from the saved viewer and
+the decisions and masks from `results/test`. The builder checks the hashes
+of all 44 JPEGs and all 1,950 stencils before writing either page.
 
 ```sh
-python tools/inspector.py results/test docs/inspect.html --archive docs/inspect.html --notes docs/examples.json --web docs/index.html
+python tools/inspector.py results/test docs/inspect.html --archive docs/inspect.html --notes docs/examples.json --web docs/index.html --all-pairs
 python verify.py
+python -m pytest -q tests/test_inspector.py tests/test_masks.py
 ```
 
-The inspector builder defaults to examples selected from the current run. The checked-in viewer used the original capture directory and the option `--notes docs/examples.json`. Those captions describe only the published trial. The portable archive keeps the logged model responses and all grading masks, while full RGB data is limited to the illustrated cases.
+Each file in `docs/masks` is an indexed PNG. Its left column contains fixed turns
+and its right column projected turns. Each 768 × 448 tile preserves the actor IDs
+from one recorded stencil. Each column stores its decisions followed by the
+confirmation, if any. Shorter columns have transparent padding. There are
+1,491 decisions and 459 confirmations. The seven captions in `docs/examples.json`
+describe those specific runs. Without `--all-pairs` the builder exports only the
+selected camera examples and does not require a stencil archive.
 
 The run directory includes the exact input JPEG, instance PNGs, timestamps, camera commands, raw VLM response, parsed box and verification reason. A frame pair comes from one AirSim image request. Motion after a cut is guarded by a fresh timestamp and pose check. The first render after a move is discarded.
 

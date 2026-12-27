@@ -1,8 +1,9 @@
-"""Build a single-file, offline inspector from *actual* model-input JPEGs.
+"""Build an offline inspector from saved model inputs and optional engine masks.
 
 Run with 'python tools/inspector.py runs/test docs/inspect.html'.
 Use --archive docs/inspect.html with results/test to rebuild from saved images.
 Add --web docs/index.html to emit a second page with on-demand JPEGs.
+Add --all-pairs to replay the full paired log using stencils.zip and actors.json.
 Replace --sample to curate a different set of paired cases. No game assets,
 external web resources or browser libraries are required.
 """
@@ -26,14 +27,17 @@ NOUN = {
 }
 
 
-def read_rows(path):
+def read_rows(path, *, require_complete=False):
     pairs = defaultdict(dict)
     for line in (path / "runs.jsonl").read_text(encoding="utf8").splitlines():
         row = json.loads(line)
         if row["mode"] in pairs[row["id"]]:
             raise ValueError("duplicate run")
         pairs[row["id"]][row["mode"]] = row
-    return {k: v for k, v in pairs.items() if set(v) == {"step", "ray"}}
+    paired = {k: v for k, v in pairs.items() if set(v) == {"step", "ray"}}
+    if require_complete and (not paired or len(paired) != len(pairs)):
+        raise ValueError("data replay requires both camera runs for every case")
+    return paired
 
 
 def default_cases(pairs):
@@ -74,6 +78,7 @@ def render(destination, evidence, offline):
     html = TEMPLATE.read_text(encoding="utf8")
     for key, extension in [("__STYLES__", ".css"), ("__PROGRAM__", ".js")]:
         html = html.replace(key, TEMPLATE.with_suffix(extension).read_text(encoding="utf8"))
+    html = html.replace("__LIBRARY__", TEMPLATE.with_name("library.js").read_text(encoding="utf8"))
     html = html.replace("__IMAGE_POLICY__", "data:" if offline else "'self'")
     payload = json.dumps(evidence, separators=(",", ":"), ensure_ascii=True)
     html = html.replace("__EVIDENCE__", payload.replace("<", r"\u003c"))
@@ -81,13 +86,24 @@ def render(destination, evidence, offline):
     destination.write_text(html, encoding="utf8", newline="\n")
 
 
-def assemble(source, destination, sample, notes=None, *, archive=None, web=None):
+def assemble(source, destination, sample, notes=None, *, archive=None, web=None, all_pairs=False):
     if web and web.resolve() == destination.resolve():
         raise ValueError("web and offline outputs must differ")
     saved = archive_images(archive) if archive else None
-    pairs = read_rows(source)
+    pairs = read_rows(source, require_complete=all_pairs)
     captions = json.loads(notes.read_text(encoding="utf8")) if notes else {}
     chosen = sample or list(captions) or default_cases(pairs)
+    if len(set(chosen)) != len(chosen):
+        raise ValueError("duplicate camera example")
+    sheets = {}
+    if all_pairs:
+        # Preserve the stdlib-only path for single-run camera exports.
+        if __package__:
+            from .masks import build_masks
+        else:
+            from masks import build_masks
+
+        sheets = build_masks(source, pairs)
     scenarios = []
     images = {}
     for key in chosen:
@@ -107,21 +123,43 @@ def assemble(source, destination, sample, notes=None, *, archive=None, web=None)
                 "key": key,
                 "pair": group,
                 "note": captions.get(key, ""),
+                "original": True,
+            }
+        )
+    for key in sorted(sheets.keys() - set(chosen)):
+        group = pairs[key]
+        scenarios.append(
+            {
+                "name": NOUN[group["ray"]["category"]],
+                "key": key,
+                "pair": group,
+                "note": "",
+                "original": False,
             }
         )
     assert scenarios
     summary = {"pairs": len(pairs)}
     for mode in ("step", "ray"):
         summary[mode] = sum(item[mode]["outcome"] == "pass" for item in pairs.values())
-    evidence = {"cases": scenarios, "summary": summary}
-    render(destination, {**evidence, "images": images}, offline=True)
+    evidence = {"cases": scenarios, "summary": summary, "masks": bool(sheets)}
+    embedded = {"images": images}
+    if sheets:
+        embedded["sheets"] = {
+            key: base64.b64encode(data).decode("ascii") for key, data in sheets.items()
+        }
+    render(destination, {**evidence, **embedded}, offline=True)
     if web:
         frames = web.parent / "frames"
         frames.mkdir(parents=True, exist_ok=True)
         for digest, encoded in images.items():
             (frames / (digest + ".jpg")).write_bytes(base64.b64decode(encoded))
+        if sheets:
+            folder = web.parent / "masks"
+            folder.mkdir(parents=True, exist_ok=True)
+            for key, png in sheets.items():
+                (folder / (key + ".png")).write_bytes(png)
         render(web, evidence, offline=False)
-    print(chosen, len(images), "frames", destination.stat().st_size, "bytes")
+    print(len(chosen), "camera pairs,", len(images), "JPEGs,", len(sheets), "mask sheets")
 
 
 if __name__ == "__main__":
@@ -134,7 +172,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--archive", type=Path, help="read JPEGs from an offline inspector")
     parser.add_argument("--web", type=Path, help="also write HTML with sibling frames/ images")
+    parser.add_argument("--all-pairs", action="store_true", help="include recorded engine masks")
     args = parser.parse_args()
     assemble(
-        args.source, args.destination, args.sample, args.notes, archive=args.archive, web=args.web
+        args.source,
+        args.destination,
+        args.sample,
+        args.notes,
+        archive=args.archive,
+        web=args.web,
+        all_pairs=args.all_pairs,
     )
