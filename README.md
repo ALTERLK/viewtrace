@@ -1,22 +1,16 @@
 # ViewTrace
 
-**Both cameras got the parked car in frame. Only one took the photo.**
+ViewTrace compares two ways to aim a camera with a vision-language model in an Unreal Engine town. Fixed 10° turns completed 204 of 256 photo tasks. Turning by the angle to the centre of the predicted box completed 232. Both runs of a pair start from the same pose with the same model. Only the turning rule changes.
 
-In ViewTrace, a vision-language model gets up to four moves in an Unreal Engine town. Scanning, aiming and pressing the shutter each cost a move. A camera can find the car and still run out of time.
-
-[**Original camera frames · 7 pairs**](https://alterlk.github.io/viewtrace/) · [**Data replay · 256 pairs**](https://alterlk.github.io/viewtrace/#case=t123-2&decision=2&view=data) · [Download the offline inspector](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html)
-
-Try [the garden chairs](https://alterlk.github.io/viewtrace/#case=t123-2&decision=2&view=data). Both cameras have used two moves. One has already taken a photo. The other is still turning. **Data replay** colours the recorded object masks so you can follow the chairs and compare the model’s box with the engine’s measurements. Only the seven pairs under **Original frames** include the camera JPEGs the model saw.
-
-[One-page evaluation](docs/evaluation.pdf) · [Results table](results/test/paired.csv) · [How to reproduce](RUNBOOK.md)
-
-Each pair starts from the same pose with the same model. Only the turning rule changes. Fixed 10° turns completed **204 of 256 tasks**. Turning by the angle to the predicted centre completed **232**. The checker uses engine data to score each photo independently of the model.
+For each task the model gets a screenshot and an object description and returns a box or an empty list. It has four moves. Scanning, aiming and pressing the shutter each cost one, so a camera can find the object and still run out of time. The checker scores each photo from engine data, independently of the model.
 
 [![Side-by-side photo test from the recorded car search. The fixed controller runs out of decisions. The projected turn succeeds.](docs/preview.png)](https://alterlk.github.io/viewtrace/)
 
-[Start at the first decision](https://alterlk.github.io/viewtrace/#case=t066-0&decision=1). Both runs predict the same box. A 26.6° yaw correction lets one camera take the shot on its second move. On the last move, the fixed controller still has a chance to shoot. The engine measures a horizontal offset of 4.97°. The predicted box puts it at 5.95°, outside the 5.5° limit. The controller [stops without taking a photo](docs/t066-0.md). The [offline inspector](docs/inspect.html) includes seven examples, including one the fixed controller won.
+The [browser replay](https://alterlk.github.io/viewtrace/) has two views. **Original frames** shows the camera JPEGs the model saw in seven pairs, including one the fixed controller won. **Data replay** covers all 256 pairs. It colours the recorded object masks, so you can compare the model’s box with the engine’s measurements. [The garden chairs](https://alterlk.github.io/viewtrace/#case=t123-2&decision=2&view=data) are a good place to start: both cameras have used two moves, one has already taken its photo and the other is still turning. For offline use, [docs/inspect.html](docs/inspect.html) has everything in one file ([download](https://github.com/ALTERLK/viewtrace/raw/refs/heads/main/docs/inspect.html)).
 
-The Python harness runs Qwen3-VL-2B-Instruct with C++17 camera controls in Microsoft AirSimNH on UE 4.27.2. Given a screenshot and an object description, the model returns a box or an empty list. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads the JPEGs for each decision on demand.
+In the [parked car example](https://alterlk.github.io/viewtrace/#case=t066-0&decision=1), both runs predict the same box. A 26.6° yaw correction lets one camera take the shot on its second move. On the last move, the fixed controller still has a chance to shoot. The engine measures a horizontal offset of 4.97°. The predicted box puts it at 5.95°, outside the 5.5° limit, and the controller [stops without taking a photo](docs/t066-0.md).
+
+The Python harness runs Qwen3-VL-2B-Instruct with C++17 camera controls in Microsoft AirSimNH on UE 4.27.2. The [local web view](RUNBOOK.md#rebuild-the-two-camera-views) loads the JPEGs for each decision on demand.
 
 ## The paired test
 
@@ -29,7 +23,7 @@ Both methods use the same model, search sweep, shutter criteria and four-decisio
 
 The difference was **+10.9 percentage points**. The projected controller won 30 pairs and the fixed controller won 2. A 10,000-draw bootstrap resampling 64 target locations gave a 95% interval of +6.6 to +15.6 points. Neighbouring locations share scenery. Timings include stalls on one laptop, with a maximum of 110.7 s.
 
-Test and development used different anchor objects in **one map**. Live rendering can change between runs. In the 124 pairs with the same valid initial prediction, the two methods completed 92 and 106 tasks respectively. This is a descriptive subset. [See the limits, alternative grading rules and failure counts](docs/analysis.md).
+Test and development used different anchor objects in **one map**. Live rendering can change between runs. In the 124 pairs with the same valid initial prediction, the two methods completed 92 and 106 tasks respectively. This is a descriptive subset. [docs/analysis.md](docs/analysis.md) covers the limits, alternative grading rules and failure counts. The results per pair are in [paired.csv](results/test/paired.csv), and [evaluation.pdf](docs/evaluation.pdf) sums them up on one page.
 
 ## What failed and how to reproduce it
 
@@ -39,7 +33,7 @@ Test and development used different anchor objects in **one map**. Live renderin
 
 ## Unreal Automation Framework
 
-The [Python runner](tools/engine_tests.py) selects five built-in tests for transforms, transient textures and Visual Logger through the UE console. It reads only newly appended events, checks each expected test path and waits for the queue to finish. All five passed in the packaged development build. [Engine results](results/engine_tests.json) · [Regression tests for stale and incomplete logs](tests/test_engine_tests.py)
+The [Python runner](tools/engine_tests.py) selects five built-in tests for transforms, transient textures and Visual Logger through the UE console. It reads only newly appended events, checks each expected test path and waits for the queue to finish. All five passed in the packaged development build ([results](results/engine_tests.json)). [Regression tests](tests/test_engine_tests.py) cover stale and incomplete logs.
 
 ## Check the evidence locally
 
@@ -54,4 +48,8 @@ The independent verifier remeasures 1,950 original masks and 918 revisit masks a
 
 The experiment covers camera objectives in a packaged simulator. Its C++ code runs outside UE through a Python bridge. It does not measure navigation, game UI interaction or generalisation to other maps.
 
-[Protocol](PROTOCOL.md) · [Controller](viewtrace/agent.py) · [Camera geometry](native/quest.hpp) · [Reproducibility checks](.github/workflows/check.yml) · [Third-party materials](THIRD_PARTY.md)
+The test rules are in [PROTOCOL.md](PROTOCOL.md), the controller in [viewtrace/agent.py](viewtrace/agent.py) and the camera geometry in [native/quest.hpp](native/quest.hpp).
+
+## Licence
+
+[MIT](LICENSE) for the code. The camera images show Microsoft's AirSimNH map and the colour table comes from AirSim, see [THIRD_PARTY.md](THIRD_PARTY.md).
