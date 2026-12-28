@@ -1,8 +1,8 @@
 {
-  "t066-0": "Both bots started with the same predicted box. A 26.6° yaw correction led to a valid shot on decision two. The fixed controller reached the window but never pressed the shutter.",
-  "t154-2": "Both bots found the sign after a 62° sweep. The projected turn took one fewer decision and left the sign within 0.2° of the centre on both axes.",
+  "t066-0": "Both controllers started with the same predicted box. A 26.6° yaw correction led to a valid shot on decision two. The fixed controller reached the window but never pressed the shutter.",
+  "t154-2": "Both controllers found the sign after a 62° sweep. The projected turn took one fewer decision and left the sign within 0.2° of the centre on both axes.",
   "t047-3": "The fence obscures part of the car. The fixed controller submitted at a horizontal error of 5.56°, just outside the 5.5° limit. The projected turn passed.",
-  "t006-3": "Both bots submitted a photo. The predicted box centre was inside the window, but the hoop’s visible pixels had a centroid 6.0° to the left.",
+  "t006-3": "Both controllers submitted a photo. The predicted box centre was inside the window, but the hoop’s visible pixels had a centroid 6.0° to the left.",
   "t083-3": "The fixed controller won. On decision three the projected controller received an empty detection despite a centred 521-pixel car. Its next sweep left no turn to spare.",
   "t160-3": "A centred target can still be too small. The fixed controller missed the 360-pixel minimum by a single pixel. The projected controller saw 291 pixels.",
   "t164-0": "Both searches ended without a box. The engine still recorded 1,420 pixels of a matching sign during the fixed run. Visible area alone does not establish readability."
