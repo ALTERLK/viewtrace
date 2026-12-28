@@ -145,11 +145,6 @@ svg {
   width: 24px;
   height: 24px;
 }
-.brand span {
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--sub);
-}
 #source {
   align-self: stretch;
   display: flex;
@@ -172,14 +167,10 @@ svg {
   font-size: 13px;
   color: var(--sub);
 }
-.navend {
+#repository {
   grid-column: 3;
   justify-self: end;
-  gap: 18px;
   font-size: 13px;
-}
-.quality {
-  color: var(--sub);
 }
 .appfoot {
   padding: 14px 0 20px;
@@ -839,7 +830,6 @@ dialog header button:hover {
   }
 }
 @media (max-width: 1040px) {
-  .brand span,
   .v-steps > span {
     display: none;
   }
@@ -851,9 +841,6 @@ dialog header button:hover {
   }
 }
 @media (max-width: 960px) {
-  .quality {
-    display: none;
-  }
   .v-selector select,
   #browse {
     width: 240px;
@@ -887,7 +874,7 @@ dialog header button:hover {
   .brand {
     min-height: 46px;
   }
-  .navend {
+  #repository {
     grid-column: 2;
   }
   #source {

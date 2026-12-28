@@ -79,7 +79,7 @@ def render(destination, evidence, offline):
     for key, extension in [("__STYLES__", ".css"), ("__PROGRAM__", ".js")]:
         html = html.replace(key, TEMPLATE.with_suffix(extension).read_text(encoding="utf8"))
     html = html.replace("__LIBRARY__", TEMPLATE.with_name("library.js").read_text(encoding="utf8"))
-    html = html.replace("__IMAGE_POLICY__", "data:" if offline else "'self'")
+    html = html.replace("__IMAGE_POLICY__", "data:" if offline else "'self' data:")
     payload = json.dumps(evidence, separators=(",", ":"), ensure_ascii=True)
     html = html.replace("__EVIDENCE__", payload.replace("<", r"\u003c"))
     destination.parent.mkdir(parents=True, exist_ok=True)

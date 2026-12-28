@@ -306,8 +306,8 @@ function selectPair() {
   $("browse").title = library.filtered ? "Browse filtered pairs" : "Browse all recorded pairs";
   $("cases").value = String(index);
   $("case-id").textContent =
-    (dataMode ? "Data replay" : "Original frames") + "　/　" +
-    current.key + "　/　" + (current.pair.ray.regime === "near" ? "Narrow" : "Wide") + " start";
+    (dataMode ? "Data replay" : "Original frames") + " / " +
+    current.key + " / " + (current.pair.ray.regime === "near" ? "Narrow" : "Wide") + " start";
   $("target").textContent =
     "Photograph " + (current.name === "Outdoor chair" ? "an " : "a ") + current.name.toLowerCase();
   $("note").textContent = current.note || shortReport(current.pair);
@@ -446,8 +446,8 @@ for (const [mode, name] of Object.entries(modes)) {
 originals.forEach((i, ordinal) => {
   const c = cases[i];
   const label =
-    String(ordinal + 1).padStart(2, "0") +
-    "　" +
+    (ordinal + 1) +
+    ". " +
     c.name +
     " / " +
     c.key +
@@ -572,11 +572,8 @@ $("total").textContent = "Completion across " + summary.pairs + " pairs";
 $("fixed-result").textContent = percentage(summary.step);
 $("ray-result").textContent = percentage(summary.ray);
 $("comparison").textContent =
-  `Fixed turns completed ${summary.step} of ${summary.pairs} tasks. Projected turns completed ${summary.ray}. All starts are on one map.`;
+  `Fixed turns completed ${summary.step} of ${summary.pairs} tasks. Projected turns completed ${summary.ray}. All starts are on one map, AirSimNH.`;
 $("sources-help").hidden = !masks;
-$("caption").textContent =
-  `Qwen3-VL-2B · ${originals.length} camera pairs` +
-  (masks ? ` · ${cases.length} data pairs` : "") +
-  ` · 768 × 448${offline ? " · Offline" : ""}`;
+$("offline").hidden = !offline;
 window.addEventListener("hashchange", restore);
 restore();
