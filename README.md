@@ -23,7 +23,7 @@ Both methods use the same model, search sweep, shutter criteria and four-decisio
 
 The difference was **+10.9 percentage points**. The projected controller won 30 pairs and the fixed controller won 2. A 10,000-draw bootstrap resampling 64 target locations gave a 95% interval of +6.6 to +15.6 points. Neighbouring locations share scenery. Timings include stalls on one laptop, with a maximum of 110.7 s.
 
-Test and development used different anchor objects in **one map**. Live rendering can change between runs. In the 124 pairs with the same valid initial prediction, the two methods completed 92 and 106 tasks respectively. This is a descriptive subset. [docs/analysis.md](docs/analysis.md) covers the limits, alternative grading rules and failure counts. The results per pair are in [paired.csv](results/test/paired.csv), and [evaluation.pdf](docs/evaluation.pdf) sums them up on one page.
+Test and development used different anchor objects in **one map**. Live rendering can change between runs. In the 124 pairs whose first prediction was identical (111 found nothing, 13 gave the same box), the fixed turns completed 92 tasks and the projected turns 106. This is a descriptive subset. [docs/analysis.md](docs/analysis.md) covers the limits, alternative grading rules and failure counts. The results per pair are in [paired.csv](results/test/paired.csv), and [evaluation.pdf](docs/evaluation.pdf) sums them up on one page.
 
 ## What failed and how to reproduce it
 
