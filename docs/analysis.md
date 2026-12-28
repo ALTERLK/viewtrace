@@ -4,7 +4,7 @@
 
 ## How much did the action budget matter?
 
-A fixed step can require several turns before the bot can submit. Projection uses the known field of view to estimate a turn in one step. Both methods use the same box-to-angle calculation to decide when to press the shutter. These are cumulative completions out of 256, read from the saved traces. Both controllers ran with the same four-decision budget.
+A fixed step can require several turns before the controller can submit. Projection uses the known field of view to estimate a turn in one step. Both methods use the same box-to-angle calculation to decide when to press the shutter. These are cumulative completions out of 256, read from the saved traces. Both controllers ran with the same four-decision budget.
 
 | Controller | By decision 1 | By decision 2 | By decision 3 | By decision 4 |
 |---|---:|---:|---:|---:|

@@ -240,43 +240,48 @@ function shortcuts() {
 }
 
 function shortReport({ step, ray }) {
+  const a = step.steps.length;
+  const b = ray.steps.length;
   if (step.outcome === "pass" && ray.outcome === "pass") {
-    const acceptedIds = (run) => {
+    const accepted = (run) => {
       const photo = run.steps.at(-1);
-      const ids = photo.confirmation.observed.filter((o) => o.verdict === "pass").map((o) => o.actor_id);
-      return photo.observed
-        .filter((o) => o.verdict === "pass" && ids.includes(o.actor_id))
-        .map((o) => o.actor_id);
+      const passed = ({ observed }) =>
+        observed.filter((o) => o.verdict === "pass").map((o) => o.actor_id);
+      const again = passed(photo.confirmation);
+      const ids = passed(photo).filter((id) => again.includes(id)).sort((x, y) => x - y);
+      const names = new Intl.ListFormat("en-GB").format(ids.map((id) => "#" + id));
+      return (ids.length === 1 ? "object " : "objects ") + names;
     };
-    const fixed = acceptedIds(step);
-    const projected = acceptedIds(ray);
-    const a = step.steps.length;
-    const b = ray.steps.length;
-    if (fixed.length > 1 || projected.length > 1) {
-      const list = (ids) => ids.map((id) => "#" + id).join(" and ");
+    const fixed = accepted(step);
+    const projected = accepted(ray);
+    if (fixed !== projected)
       return (
-        `The fixed camera captured ${list(fixed)} on decision ${a}. ` +
-        `The projected camera captured ${list(projected)} on decision ${b}.`
+        `The fixed controller photographed ${fixed} on decision ${a} and the projected one ` +
+        `photographed ${projected} on decision ${b}. Any instance of the requested class counts.`
       );
-    }
-    const subject = fixed[0] === projected[0]
-      ? `Both cameras photographed object #${fixed[0]}.`
-      : "The cameras photographed different objects. Any instance of the requested class counts.";
-    if (a === b) return `${subject} Both shutters fired on decision ${a}.`;
-    const first = a < b ? "fixed" : "projected";
-    const second = a < b ? "projected" : "fixed";
-    return `${subject} The ${first} camera fired on decision ${Math.min(a, b)} and the ${second} camera on decision ${Math.max(a, b)}.`;
+    if (a === b) return `Both controllers photographed ${fixed} on decision ${a}.`;
+    return `Both controllers photographed ${fixed}, the fixed one on decision ${a} and the projected one on decision ${b}.`;
   }
-  const sentence = (run) => {
-    const n = run.steps.length;
-    const result = outcomes[run.outcome][0].toLowerCase();
-    if (run.outcome === "pass") return `took an accepted photo on decision ${n}`;
-    if (run.outcome === "budget") return "used all four decisions without a photo";
-    if (run.outcome === "give_up") return "ended its search without a detection on the last view";
-    if (run.outcome === "parse_error") return "received an invalid prediction";
-    return `submitted a photo on decision ${n}. The engine marked it “${result}”`;
+  const unfinished = {
+    budget: "used all four decisions without a photo",
+    give_up: "ended the search without a detection in the last view",
+    parse_error: "received an invalid prediction",
   };
-  return `The fixed controller ${sentence(step)}. The projected controller ${sentence(ray)}.`;
+  const verdict = (run) => `“${outcomes[run.outcome][0].toLowerCase()}”`;
+  if (step.outcome === ray.outcome) {
+    if (step.outcome in unfinished) return `Both controllers ${unfinished[step.outcome]}.`;
+    const submitted = a === b
+      ? `Both controllers submitted a photo on decision ${a}.`
+      : `The fixed controller submitted a photo on decision ${a} and the projected one on decision ${b}.`;
+    return `${submitted} The engine marked both ${verdict(step)}.`;
+  }
+  const ending = (run) => {
+    if (run.outcome in unfinished) return unfinished[run.outcome];
+    const n = run.steps.length;
+    if (run.outcome === "pass") return `took an accepted photo on decision ${n}`;
+    return `submitted a photo on decision ${n}. The engine marked it ${verdict(run)}`;
+  };
+  return `The fixed controller ${ending(step)}. The projected controller ${ending(ray)}.`;
 }
 
 function selectPair() {
@@ -328,7 +333,7 @@ function show(next, check = false) {
   $("confirm").setAttribute("aria-pressed", String(checking));
   $("confirm").setAttribute("aria-label", checking ? "Return to shutter decisions" : "Show shutter confirmation");
   $("mask-description").textContent = checking
-    ? "Check shows the fresh mask after each shutter press. A camera that never fired holds its last view."
+    ? "Check shows the fresh mask after each photo. A controller that took none holds its last view."
     : current.original
       ? "This pair also has the original camera frames. Switch views to compare the same decision."
       : "Only the recorded data is available for this pair. The model saw a camera image, never this mask.";

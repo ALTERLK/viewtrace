@@ -242,23 +242,12 @@
         </div>
         <div class="v-counters">
           <span id="total"></span>
-          <div class="row">
-            <b id="fixed-result"></b>
-            <svg
-              width="23"
-              height="23"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-            <b id="ray-result"></b>
-          </div>
+          <dl>
+            <dt>Fixed 10°</dt>
+            <dd id="fixed-result"></dd>
+            <dt>Projected turn</dt>
+            <dd id="ray-result"></dd>
+          </dl>
           <button id="protocol">
             Scoring method
             <svg

@@ -594,15 +594,15 @@ rect.shadow {
 .v-counters > span {
   color: var(--sub);
 }
-.v-counters .row {
-  gap: 10px;
-  font-size: 18px;
+.v-counters dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0;
 }
-.v-counters .row svg {
-  width: 17px;
-}
-.v-counters b {
+.v-counters dd {
+  margin: 0;
   font-weight: 600;
+  text-align: right;
 }
 #protocol {
   width: fit-content;
