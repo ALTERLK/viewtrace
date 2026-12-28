@@ -699,6 +699,13 @@ dialog header button:hover {
 .search-count button:disabled {
   visibility: hidden;
 }
+/* Both reserve the scrollbar's width, so the headings stay above their columns. */
+.library-head,
+#matches {
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
 .library-head,
 #matches button {
   display: grid;
@@ -717,9 +724,7 @@ dialog header button:hover {
 #matches {
   position: relative;
   height: min(45dvh, 451px);
-  overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 #matches button {
   justify-content: normal;
